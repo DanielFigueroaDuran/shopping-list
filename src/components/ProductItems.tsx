@@ -5,7 +5,7 @@ import { useProducts } from "@/hooks/useProducts";
 
 type ProductItemsProps = {
       product: Products;
-      key: number;
+      key: string;
       setProductToDelete: (product: Products | null) => void
 };
 

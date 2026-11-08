@@ -1,6 +1,8 @@
 export type Products = {
-      id: number,
+      id: string,
       name: string,
       price: number,
       quantity: number,
 };
+
+export type DraftProduct = Omit<Products, 'id'>;

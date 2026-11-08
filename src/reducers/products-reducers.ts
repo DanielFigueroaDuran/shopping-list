@@ -1,5 +1,5 @@
-import type { Products } from "@/types";
-
+import { v4 as uuidv4 } from 'uuid';
+import type { DraftProduct, Products } from "@/types";
 export type ProductActions =
       {
             type: "add-product";
@@ -7,12 +7,12 @@ export type ProductActions =
       } |
       {
             type: "delete-product";
-            payload: number;
+            payload: string;
       } |
       {
             type: "update-quantity";
             payload: {
-                  id: number;
+                  id: string;
                   quantity: number;
             };
       };
@@ -26,14 +26,22 @@ export const initialState: ProductState = {
 
 };
 
+const createProduct = (draftProduct: DraftProduct): Products => {
+      return {
+            ...draftProduct,
+            id: uuidv4()
+      };
+};
+
 export const productsReducer = (
       state: ProductState = initialState,
       action: ProductActions) => {
       switch (action.type) {
             case "add-product":
+                  const newProduct = createProduct(action.payload);
                   return {
                         ...state,
-                        products: [...state.products, action.payload]
+                        products: [...state.products, newProduct],
                   };
             case "delete-product":
                   return {

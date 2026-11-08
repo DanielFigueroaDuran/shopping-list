@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from 'uuid';
 import { useProducts } from "@/hooks/useProducts";
 import { useState, type SubmitEvent } from "react";
 import { MdOutlineEuro } from "react-icons/md"
@@ -18,7 +19,7 @@ const ProductForm = () => {
             dispatch({
                   type: "add-product",
                   payload: {
-                        id: Date.now(),
+                        id: uuidv4(),
                         name: nameProduct.trim(),
                         price: +(price),
                         quantity: 1,
