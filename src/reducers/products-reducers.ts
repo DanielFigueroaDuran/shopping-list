@@ -21,8 +21,16 @@ export type ProductState = {
       products: Products[];
 };
 
+const initialProduct = (): Products[] => {
+      const localStorageProduct = localStorage.getItem("product");
+
+      return localStorageProduct
+            ? JSON.parse(localStorageProduct)
+            : [];
+};
+
 export const initialState: ProductState = {
-      products: [],
+      products: initialProduct(),
 
 };
 
@@ -45,7 +53,7 @@ export const productsReducer = (
                   };
             case "delete-product":
                   return {
-                        state,
+                        ...state,
                         products: state.products.filter(
                               (product) => product.id !== action.payload
                         ),
