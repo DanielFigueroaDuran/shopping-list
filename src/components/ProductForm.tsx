@@ -7,7 +7,7 @@ import { RiAddFill } from "react-icons/ri"
 const ProductForm = () => {
       const [nameProduct, setNameProduct] = useState("");
       const [price, setPrice] = useState("");
-      const { dispatch } = useProducts();
+      const { state, dispatch } = useProducts();
 
       const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
             event.preventDefault();
@@ -84,18 +84,32 @@ const ProductForm = () => {
                                           />
                                     </div>
                               </div>
-
-                              <button
-                                    type="submit"
-                                    disabled={!isValidProduct}
-                                    className={` px-3 py-2 rounded-lg
+                              <div className="flex gap-4">
+                                    <button
+                                          type="submit"
+                                          disabled={!isValidProduct}
+                                          className={` px-5 py-2 rounded-lg
                                     ${isValidProduct
-                                                ? "cursor-pointer text-white bg-green-500 hover:bg-green-700"
-                                                : "bg-green-200 text-slate-400 cursor-not-allowed opacyty-40"}
+                                                      ? "cursor-pointer text-white bg-green-500 hover:bg-green-700"
+                                                      : "bg-green-200 text-slate-400 cursor-not-allowed opacyty-40"}
                                           `}
-                              >
-                                    Agregar
-                              </button>
+                                    >
+                                          Agregar
+                                    </button>
+                                    <button
+                                          type='submit'
+                                          disabled={isValidProduct}
+                                          className={`px-4 py-2 rounded-lg 
+                                                ${(state.products.length)
+                                                      ? "cursor-pointer text-white bg-red-500 hover:bg-red-700"
+                                                      : "bg-red-200 text-slate-400 cursor-not-allowed opacyty-40"
+                                                }
+                                                `}
+                                          onClick={() => { dispatch({ type: 'reset-app' }) }}
+                                    >
+                                          Resetear App
+                                    </button>
+                              </div>
                         </form >
                   </div>
             </>

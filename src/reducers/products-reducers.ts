@@ -15,6 +15,9 @@ export type ProductActions =
                   id: string;
                   quantity: number;
             };
+      } |
+      {
+            type: 'reset-app'
       };
 
 export type ProductState = {
@@ -67,6 +70,12 @@ export const productsReducer = (
                                     : product
                         ),
                   };
+            case 'reset-app': {
+                  return {
+                        ...state,
+                        products: []
+                  };
+            };
 
             default:
                   return state;
