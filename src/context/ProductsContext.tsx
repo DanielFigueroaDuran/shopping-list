@@ -3,7 +3,8 @@ import { productsReducer, initialState, type ProductActions, type ProductState }
 
 type ProductsContextProps = {
       state: ProductState,
-      dispatch: Dispatch<ProductActions>
+      dispatch: Dispatch<ProductActions>,
+      totalQuantity: number
 };
 
 type ProductsProviderProps = {
@@ -15,13 +16,14 @@ export const ProductsContext = createContext<ProductsContextProps>(null!);
 export const ProductsProvider = ({ children }: ProductsProviderProps) => {
 
       const [state, dispatch] = useReducer(productsReducer, initialState);
+      const totalQuantity = state.products.reduce((total, product) => total + product.quantity, 0);
 
       useEffect(() => {
             localStorage.setItem("product", JSON.stringify(state.products));
       }), [state.products]
 
       return (
-            <ProductsContext.Provider value={{ state, dispatch }}>
+            <ProductsContext.Provider value={{ state, dispatch, totalQuantity }}>
                   {children}
             </ProductsContext.Provider>
       )

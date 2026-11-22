@@ -6,6 +6,7 @@ import { GiHamburgerMenu } from "react-icons/gi"
 import { IoIosList, IoMdClose } from "react-icons/io"
 import { LuShoppingBasket } from "react-icons/lu"
 import { MdHistory } from "react-icons/md"
+import CartProducts from "../CartProducts"
 
 const AdminSidebar = () => {
       const [isOpen, setIsOpen] = useState(false)
@@ -18,13 +19,7 @@ const AdminSidebar = () => {
                               <h2 >Mi lista de compras</h2>
                         </div>
                         <div className="lg:hidden flex items-center gap-8">
-                              <BsCart3 className="hidden md:block" />
-                              {/* <div className="flex items-center gap-2">
-                                    <div className="hidden md:block rounded-full bg-green-600 p-1">
-                                          <FaUser className="hidden md:block text-white rounded-full" />
-                                    </div>
-                                    <span className="hidden md:block text-xs font-semibold text-shadow-lg">Usuario</span>
-                              </div> */}
+                              <CartProducts />
                         </div>
                   </div>
                   {/* Menú desktop */}
@@ -53,10 +48,10 @@ const AdminSidebar = () => {
                         >
                               {isOpen ? <IoMdClose /> : <GiHamburgerMenu />}
                         </button>
-                        <span className="flex border border-red-400 w-full px-4 items-center gap-2 justify-between">
+                        <span className="flex w-full px-4 items-center gap-2 justify-between">
                               <h2 className="text-md font-semibold text-shadow-lg">Mi lista de compras</h2>
                               <div>
-                                    <BsCart3 />
+                                    <CartProducts />
                               </div>
                         </span>
                   </div>
