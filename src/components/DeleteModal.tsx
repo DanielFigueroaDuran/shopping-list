@@ -1,11 +1,16 @@
 
 type DeleteModalProps = {
-      productName: string;
+      title?: string;
+      message?: string;
+      productName?: string;
+      confirmText?: string;
       onConfirm: () => void;
       onCancel: () => void;
 };
 
 export const DeleteModal = ({
+      title = "¿Eliminar productos?",
+      message,
       productName,
       onConfirm,
       onCancel,
@@ -15,15 +20,15 @@ export const DeleteModal = ({
                   <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
 
                         <h2 className="mb-3 text-xl font-bold text-gray-800">
-                              ¿Eliminar producto?
+                              {title}
                         </h2>
 
                         <p className="mb-6 text-gray-600">
-                              ¿Estás seguro de que quieres eliminar
+                              {!message ? '¿Estás seguro de que quieres eliminar' : message}
                               <span className="font-semibold text-gray-800">
                                     {" "}{productName}
                               </span>
-                              ?
+
                         </p>
 
                         <div className="flex justify-end gap-3">

@@ -43,7 +43,7 @@ const ProductItems = ({ product, setProductToDelete }: ProductItemsProps) => {
                                           },
                                     })
                                     }
-                                    onDeleteRequest={() => setProductToDelete(product)}
+                                    setProductToDelete={() => setProductToDelete(product)}
 
                               />
                         </span>

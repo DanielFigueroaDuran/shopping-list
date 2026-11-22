@@ -2,14 +2,13 @@ import { RiDeleteBin6Line } from "react-icons/ri";
 import minus from "../assets/heroicons-outline_minus-sm.png"
 import plus from "../assets/heroicons-outline_plus-sm.png"
 
-
 type CounterProps = {
       quantity: number;
       onChange: (quantity: number) => void;
-      onDeleteRequest: () => void;
+      setProductToDelete: () => void;
 };
 
-const Counter = ({ quantity, onChange, onDeleteRequest }: CounterProps) => {
+const Counter = ({ quantity, onChange, setProductToDelete }: CounterProps) => {
 
       const handleSubtract = () => {
             // onChange(Math.max(1, quantity - 1));
@@ -17,7 +16,7 @@ const Counter = ({ quantity, onChange, onDeleteRequest }: CounterProps) => {
 
                   onChange(quantity - 1);
             } else {
-                  onDeleteRequest()
+                  setProductToDelete()
             }
       };
 

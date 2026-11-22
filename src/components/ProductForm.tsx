@@ -3,9 +3,13 @@ import { useProducts } from "@/hooks/useProducts";
 import { useState, type SubmitEvent } from "react";
 import { MdOutlineEuro } from "react-icons/md"
 import { RiAddFill } from "react-icons/ri"
+import DeleteModal from './DeleteModal';
+import type { Products } from '@/types';
 
 const ProductForm = () => {
       const [nameProduct, setNameProduct] = useState("");
+      const [resetApp, setResetApp] = useState<Products | null>(null);
+      const [showResetModal, setShowResetModal] = useState(false);
       const [price, setPrice] = useState("");
       const { state, dispatch } = useProducts();
 
@@ -41,6 +45,24 @@ const ProductForm = () => {
             price.trim() !== "" &&
             Number.isFinite(Number(price)) &&
             Number(price) > 0;
+
+      const handleResetApp = () => {
+
+      };
+
+      const handleCancelDelete = () => {
+            setResetApp(null);
+      };
+
+      const handleConfirmDelete = () => {
+            if (!resetApp) return;
+
+            dispatch({
+                  type: "reset-app"
+            });
+
+            setResetApp(null);
+      };
 
       return (
             <>
@@ -97,20 +119,35 @@ const ProductForm = () => {
                                           Agregar
                                     </button>
                                     <button
-                                          type='submit'
-                                          disabled={isValidProduct}
+                                          type='button'
+                                          disabled={state.products.length === 0}
                                           className={`px-4 py-2 rounded-lg 
-                                                ${(state.products.length)
+                                                ${(state.products.length > 0)
                                                       ? "cursor-pointer text-white bg-red-500 hover:bg-red-700"
-                                                      : "bg-red-200 text-slate-400 cursor-not-allowed opacyty-40"
+                                                      : "bg-red-200 text-slate-400 cursor-not-allowed opacity-40"
                                                 }
                                                 `}
-                                          onClick={() => { dispatch({ type: 'reset-app' }) }}
+                                          onClick={() => setShowResetModal(true)}
                                     >
                                           Resetear App
                                     </button>
                               </div>
                         </form >
+                        {showResetModal && (
+                              <DeleteModal
+                                    title="¿Resetear aplicación?"
+                                    message="¿Estás seguro de que quieres eliminar todos los productos? Esta acción no se puede deshacer."
+                                    confirmText="Sí, resetear"
+                                    onCancel={() => setShowResetModal(false)}
+                                    onConfirm={() => {
+                                          dispatch({
+                                                type: 'reset-app'
+                                          });
+                                          setShowResetModal(false)
+                                    }}
+                              />
+                        )}
+
                   </div>
             </>
       )

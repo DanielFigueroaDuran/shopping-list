@@ -1,7 +1,5 @@
 import { useState } from "react"
 import { BiCategory } from "react-icons/bi"
-import { BsCart3 } from "react-icons/bs"
-//import { FaUser } from "react-icons/fa"
 import { GiHamburgerMenu } from "react-icons/gi"
 import { IoIosList, IoMdClose } from "react-icons/io"
 import { LuShoppingBasket } from "react-icons/lu"

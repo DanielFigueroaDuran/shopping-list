@@ -1,13 +1,9 @@
 import { useProducts } from "@/hooks/useProducts"
-import { useState } from "react";
-import type { Products } from "@/types";
 import DeleteModal from "./DeleteModal";
 import ProductItems from "./ProductItems";
 
 const ProductTable = () => {
-      const [productToDelete, setProductToDelete] = useState<Products | null>(null);
-      const { state, dispatch } = useProducts();
-
+      const { state, dispatch, productToDelete, setProductToDelete } = useProducts();
       const total = state.products.reduce((acc, product) => acc + product.price * product.quantity, 0);
 
       const handleCancelDelete = () => {
