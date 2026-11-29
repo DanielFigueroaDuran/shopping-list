@@ -4,11 +4,10 @@ import { useState, type SubmitEvent } from "react";
 import { MdOutlineEuro } from "react-icons/md"
 import { RiAddFill } from "react-icons/ri"
 import DeleteModal from './DeleteModal';
-import type { Products } from '@/types';
 
 const ProductForm = () => {
       const [nameProduct, setNameProduct] = useState("");
-      const [resetApp, setResetApp] = useState<Products | null>(null);
+
       const [showResetModal, setShowResetModal] = useState(false);
       const [price, setPrice] = useState("");
       const { state, dispatch } = useProducts();
@@ -46,23 +45,6 @@ const ProductForm = () => {
             Number.isFinite(Number(price)) &&
             Number(price) > 0;
 
-      const handleResetApp = () => {
-
-      };
-
-      const handleCancelDelete = () => {
-            setResetApp(null);
-      };
-
-      const handleConfirmDelete = () => {
-            if (!resetApp) return;
-
-            dispatch({
-                  type: "reset-app"
-            });
-
-            setResetApp(null);
-      };
 
       return (
             <>
@@ -106,22 +88,23 @@ const ProductForm = () => {
                                           />
                                     </div>
                               </div>
-                              <div className="flex gap-4">
+                              <div className="flex gap-4 justify-center lg:justify-start">
                                     <button
                                           type="submit"
                                           disabled={!isValidProduct}
-                                          className={` px-5 py-2 rounded-lg
+                                          className={`flex items-center gap-2 px-5 py-2 rounded-lg
                                     ${isValidProduct
                                                       ? "cursor-pointer text-white bg-green-500 hover:bg-green-700"
-                                                      : "bg-green-200 text-slate-400 cursor-not-allowed opacyty-40"}
+                                                      : "bg-green-200 text-slate-400 cursor-not-allowed opacity-40"}
                                           `}
                                     >
+                                          <RiAddFill />
                                           Agregar
                                     </button>
                                     <button
                                           type='button'
                                           disabled={state.products.length === 0}
-                                          className={`px-4 py-2 rounded-lg 
+                                          className={`px-4 py-2 rounded-lg
                                                 ${(state.products.length > 0)
                                                       ? "cursor-pointer text-white bg-red-500 hover:bg-red-700"
                                                       : "bg-red-200 text-slate-400 cursor-not-allowed opacity-40"
@@ -129,7 +112,7 @@ const ProductForm = () => {
                                                 `}
                                           onClick={() => setShowResetModal(true)}
                                     >
-                                          Resetear App
+                                          Limpiar Lista
                                     </button>
                               </div>
                         </form >

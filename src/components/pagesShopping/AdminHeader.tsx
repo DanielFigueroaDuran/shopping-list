@@ -10,7 +10,7 @@ const AdminHeader = () => {
 
       return (
             <main className="flex flex-col w-full min-h-full p-4 border border-gray-400">
-                  <div className="md:hidden lg:block">
+                  <div className="hidden lg:block border-2">
                         <CartProducts />
                   </div>
                   <ProductForm />

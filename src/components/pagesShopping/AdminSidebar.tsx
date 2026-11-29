@@ -5,6 +5,7 @@ import { IoIosList, IoMdClose } from "react-icons/io"
 import { LuShoppingBasket } from "react-icons/lu"
 import { MdHistory } from "react-icons/md"
 import CartProducts from "../CartProducts"
+import { NavLink } from "react-router-dom"
 
 const AdminSidebar = () => {
       const [isOpen, setIsOpen] = useState(false)
@@ -14,7 +15,7 @@ const AdminSidebar = () => {
                   <div className="hidden md:flex md:justify-between max-w-7xl items-center gap-2 px-6 py-4 text-shadow-lg font-bold">
                         <div className="flex items-center gap-3">
                               <LuShoppingBasket className="text-green-600 text-2xl" />
-                              <h2 >Mi lista de compras</h2>
+                              <h2 >Mis compras</h2>
                         </div>
                         <div className="lg:hidden flex items-center gap-8">
                               <CartProducts />
@@ -22,17 +23,47 @@ const AdminSidebar = () => {
                   </div>
                   {/* Menú desktop */}
                   <ul className="hidden lg:flex flex-col gap-2">
-                        <li className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs">
-                              <IoIosList />
-                              <a href="#">Compras</a>
+                        <li>
+                              <NavLink
+                                    to="/"
+                                    className={({ isActive }) =>
+                                          `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
+                                                ? "text-green-600 bg-gray-100"
+                                                : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
+                                          }`
+                                    }
+                              >
+                                    <IoIosList size={20} />
+                                    Mis compras
+                              </NavLink>
                         </li>
-                        <li className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs">
-                              <BiCategory />
-                              <a href="#">Compras Realizadas</a>
+                        <li>
+                              <NavLink
+                                    to="/proximas-compras"
+                                    className={({ isActive }) =>
+                                          `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
+                                                ? "text-green-600 bg-gray-100"
+                                                : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
+                                          }`
+                                    }
+                              >
+                                    <BiCategory size={20} />
+                                    Próximas compras
+                              </NavLink>
                         </li>
-                        <li className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs">
-                              <MdHistory />
-                              <a href="#">Historial</a>
+                        <li>
+                              <NavLink
+                                    to="/historial"
+                                    className={({ isActive }) =>
+                                          `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
+                                                ? "text-green-600 bg-gray-100"
+                                                : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
+                                          }`
+                                    }
+                              >
+                                    <MdHistory size={20} />
+                                    Historial
+                              </NavLink>
                         </li>
                   </ul>
 
@@ -66,19 +97,36 @@ const AdminSidebar = () => {
                                   `}
                   >
                         <ul className="flex flex-col gap-4 px-6 py-5">
-                              <li className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs">
-                                    <IoIosList />
-                                    <a href="#" onClick={() => setIsOpen(false)}>Lista</a>
+                              <li>
+                                    <NavLink
+                                          to="/"
+                                          className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs"
+                                          onClick={() => setIsOpen(false)}
+                                    >
+                                          <IoIosList />
+                                          Mis Compras
+                                    </NavLink>
+                              </li>
+                              <li>
+                                    <NavLink
+                                          to="/proximas-compras"
+                                          className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs"
+                                          onClick={() => setIsOpen(false)}
+                                    >
+                                          <BiCategory />
+                                          Próximas compras
+                                    </NavLink>
 
                               </li>
-
-                              <li className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs">
-                                    <BiCategory />
-                                    <a href="#" onClick={() => setIsOpen(false)}>Categorias</a>
-                              </li>
-                              <li className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs">
-                                    <MdHistory />
-                                    <a href="#" onClick={() => setIsOpen(false)}>Historial</a>
+                              <li>
+                                    <NavLink
+                                          to="/"
+                                          className="flex items-center gap-3 hover:text-green-600 hover:bg-gray-100 hover:rounded-xs"
+                                          onClick={() => setIsOpen(false)}
+                                    >
+                                          <MdHistory />
+                                          Historial
+                                    </NavLink>
                               </li>
                         </ul>
                   </div>

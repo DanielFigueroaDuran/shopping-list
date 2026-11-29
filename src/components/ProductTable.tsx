@@ -1,6 +1,7 @@
 import { useProducts } from "@/hooks/useProducts"
 import DeleteModal from "./DeleteModal";
 import ProductItems from "./ProductItems";
+import { IoIosList } from "react-icons/io";
 
 const ProductTable = () => {
       const { state, dispatch, productToDelete, setProductToDelete } = useProducts();
@@ -23,7 +24,10 @@ const ProductTable = () => {
 
       return (
             <div className="h-full bg-gray-100 p-3 sm:p-5 rounded-lg">
-                  <h2 className="text-xl mb-2">Articulos</h2>
+                  <div className="flex items-center gap-2 mb-2">
+                        <IoIosList size={26} />
+                        <h2 className="text-xl font-bold text-shadow-lg">Mis Compras</h2>
+                  </div>
 
                   <div className="w-full overflow-x-auto rounded-lg shadow">
                         <table className="w-full mon-w-[600px]">
@@ -63,17 +67,17 @@ const ProductTable = () => {
                                     ))}
                               </tbody>
                               <tfoot className="border-2 border-gray-200">
-                                    {/* Fila para Móvil (colSpan 3) */}
-                                    <tr className="border-t-2 border-gray-300 md:hidden">
-                                          <td colSpan={3} className="p-4 text-right font-semibold text-gray-700">
-                                                Total:
+                                    {/* Row for Mobile (colSpan 3) */}
+                                    <tr className=" border-t-2 border-gray-300 md:hidden">
+                                          <td colSpan={3} className="p-4 text-center font-semibold text-gray-700">
+                                                Total: {total.toFixed(2)} €
                                           </td>
-                                          <td className="p-4 text-right font-black text-lg">
+                                          <td className="p-4 text-left font-black text-lg">
                                                 {total.toFixed(2)} €
                                           </td>
                                     </tr>
 
-                                    {/* Fila para Escritorio / Desktop (colSpan 4) */}
+                                    {/* Row for Desktop (colSpan 4) */}
                                     <tr className="border-t-2 border-gray-300 hidden md:table-row">
                                           <td colSpan={4} className="p-4 text-right font-semibold text-gray-700">
                                                 Total:

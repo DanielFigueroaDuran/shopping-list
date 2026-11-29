@@ -1,14 +1,22 @@
 import AdminSidebar from "./AdminSidebar"
-import AdminHeader from "./AdminHeader"
+import { Outlet } from "react-router-dom"
 
 const AdmindLayout = () => {
 
       return (
-            <div className=" lg:h-screen w-full grid grid-cols-1 lg:grid-cols-[20%_80%] ">
-                  <div className="p-4 lg:border-r lg:border-gray-400">
+
+            <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)]">
+
+                  {/* Sidebar*/}
+                  <aside className="p-4 border-r border-gray-400">
                         <AdminSidebar />
+                  </aside>
+
+                  {/* Content */}
+                  <div className="min-w-0">
+                        <Outlet />
                   </div>
-                  <AdminHeader />
+
             </div>
       )
 }
