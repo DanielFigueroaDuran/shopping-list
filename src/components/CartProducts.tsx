@@ -1,16 +1,30 @@
 import { useProducts } from "@/hooks/useProducts"
 import { BsCart3 } from "react-icons/bs"
+import HamburgerMenu from "./HamburgerMenu";
 
 const CartProducts = () => {
       const { totalQuantity } = useProducts();
       return (
-            <div className="flex justify-between items-center p-4 w-full text-shadow-lg font-bold ">
-                  <h2 className="hidden lg:block">Lista de Compras</h2>
-                  <div className=" relative">
-                        <BsCart3 size={25} />
-                        <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+            <div className=" -mt-8 md:mt-2 lg:mt-0 flex bg-green-50/50 justify-between items-center w-full text-shadow-lg font-bold">
+                  <div className="flex items-center gap-2 md:-mt-10 lg:mt-0">
+                        <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
+                        <div className="flex flex-col">
+                              <h2 className=" text-2xl text-green-600">Lista de Compras</h2>
+                              <p className=" text-sm text-gray-600">
+                                    Organiza tus compras de forma fácil y rápida
+                              </p>
+                        </div>
+                  </div>
+                  <div className="flex mr-2 gap-5 p-2 justify-center items-center">
+                        <div className="lg:hidden">
+                              <HamburgerMenu />
+                        </div>
+                        <div className="absolute right-5 md:right-40 top-30 md:top-25 lg:static flex items-center gap-4 px-3 py-2 rounded-full shadow-lg bg-white">
+                              <BsCart3 size={25} className="text-green-600" />
                               {totalQuantity}
-                        </span>
+                              <span className="text-sm text-gray-600">Productos</span>
+
+                        </div>
                   </div>
             </div>
       )

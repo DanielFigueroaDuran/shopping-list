@@ -9,10 +9,9 @@ const AdminHeader = () => {
       const isValidProduct = state.products.length > 0;
 
       return (
-            <main className="flex flex-col w-full min-h-full p-4 border border-gray-400">
-                  <div className="hidden lg:block border-2">
-                        <CartProducts />
-                  </div>
+            <main className="flex flex-col w-full min-h-full p-2">
+
+                  <CartProducts />
                   <ProductForm />
 
                   <div className="shadow-2xl rounded-sm mt-5 ">
