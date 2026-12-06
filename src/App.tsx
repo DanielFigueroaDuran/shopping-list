@@ -13,7 +13,10 @@ function App() {
           {/* Main page */}
           <Route index element={<AdminHeader />} />
           {/* Next purchases page */}
-          <Route path="proximas-compras" element={<UpcomingPurchases />} />
+          <Route
+            path="proximas-compras"
+            element={<UpcomingPurchases />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>

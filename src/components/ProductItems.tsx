@@ -49,10 +49,10 @@ const ProductItems = ({ product, setProductToDelete }: ProductItemsProps) => {
                         </span>
                   </td>
 
-                  <td className="flex items-center justify-center p-3 text-sm text-gray-700 text-center">
-                        <span className="p-2">
+                  <td className="flex items-center justify-center p-3 text-sm text-center cursor-pointer">
+                        <span className="p-1 border border-red-200 rounded-md bg-red-100 hover:text-red-600 transition-colors hover:border-red-600">
                               <RiDeleteBin6Line
-                                    className="cursor-pointer w-5 h-5 text-red-800"
+                                    className="w-5 h-5 text-red-500 hover:text-red-600 transition-colors"
                                     onClick={() => setProductToDelete(product)}
                               />
                         </span>

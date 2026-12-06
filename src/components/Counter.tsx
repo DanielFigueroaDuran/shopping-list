@@ -33,7 +33,7 @@ const Counter = ({ quantity, onChange, setProductToDelete }: CounterProps) => {
                   >
                         {quantity === 1
                               ? <RiDeleteBin6Line
-                                    className="cursor-pointer w-5 h-5 text-red-800"
+                                    className="cursor-pointer w-5 h-5 text-red-500 hover:text-red-600 transition-colors"
                               />
                               : <img src={minus} alt="Minus" />
                         }

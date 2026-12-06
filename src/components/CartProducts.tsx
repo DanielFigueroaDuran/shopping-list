@@ -11,7 +11,7 @@ const CartProducts = () => {
                   <div className="flex items-center gap-2">
                         <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
                         <div className="flex flex-col">
-                              <h2 className=" text-2xl text-green-600">Lista de Compras</h2>
+                              <h2 className="text-2xl text-green-600">Lista de Compras</h2>
                               <p className=" text-sm text-gray-600">
                                     Organiza tus compras de forma fácil y rápida
                               </p>
