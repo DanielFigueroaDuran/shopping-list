@@ -4,9 +4,11 @@ import HamburgerMenu from "./HamburgerMenu";
 
 const CartProducts = () => {
       const { totalQuantity } = useProducts();
+
       return (
-            <div className=" -mt-8 md:mt-2 lg:mt-0 flex bg-green-50/50 justify-between items-center w-full text-shadow-lg font-bold">
-                  <div className="flex items-center gap-2 md:-mt-10 lg:mt-0">
+            <div className="-mt-5 lg:mt-2 flex bg-green-200/50 rounded-md justify-between items-center w-full 
+             text-shadow-lg font-bold">
+                  <div className="flex items-center gap-2">
                         <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
                         <div className="flex flex-col">
                               <h2 className=" text-2xl text-green-600">Lista de Compras</h2>
@@ -20,7 +22,7 @@ const CartProducts = () => {
                               <HamburgerMenu />
                         </div>
                         <div className="absolute right-5 md:right-40 top-30 md:top-25 lg:static flex items-center gap-4 px-3 py-2 rounded-full shadow-lg bg-white">
-                              <BsCart3 size={25} className="text-green-600" />
+                              <BsCart3 size={25} className="text-blue-900" />
                               {totalQuantity}
                               <span className="text-sm text-gray-600">Productos</span>
 
