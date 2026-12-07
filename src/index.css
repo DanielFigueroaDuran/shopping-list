@@ -146,3 +146,37 @@
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+/* Estilos generales del input numérico */
+.input-number {
+  width: 80px;
+  padding: 8px 12px;
+  background: transparent;
+  outline: none;
+  color: #374151;
+}
+
+/* Color del placeholder */
+.input-number::placeholder {
+  color: #9ca3af;
+}
+
+/* Mostrar siempre las flechas */
+.input-number::-webkit-inner-spin-button,
+.input-number::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+#nextPurchaseCurrency {
+  accent-color: #15803d;
+}
+
+#nextPurchaseCurrency option {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+#nextPurchaseCurrency option:checked {
+  background-color: #15803d;
+  color: white;
+}
