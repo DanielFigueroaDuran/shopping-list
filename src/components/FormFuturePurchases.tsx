@@ -1,7 +1,7 @@
+import { useForm } from "react-hook-form";
 import { LuShoppingBasket } from "react-icons/lu"
 import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
-import { useState } from "react";
 import AddButton from "./AddButton";
 
 type Purchase = {
@@ -11,36 +11,28 @@ type Purchase = {
 };
 
 const FormFuturePurchases = () => {
-      const [purchas, setPurchas] = useState<Purchase>({
-            purchaseName: "",
-            purchaseQuantity: 0,
-            purchasePrice: ""
+
+      const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset } = useForm<Purchase>({
+            mode: "onChange",
+            defaultValues: {
+                  purchaseName: "",
+                  purchaseQuantity: 0,
+                  purchasePrice: "",
+            }
       });
 
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
 
-      const isValidProduct =
-            purchas.purchaseName.trim() !== "" &&
-            onlyLettersRegex.test(purchas.purchaseName) &&
-            Number.isInteger(purchas.purchaseQuantity) &&
-            purchas.purchaseQuantity > 0 &&
-            purchas.purchasePrice.trim() !== "" &&
-            Number.isFinite(Number(purchas.purchasePrice)) &&
-            Number(purchas.purchasePrice) > 0;
+      const onSubmit = async (data: Purchase) => {
+            console.log("Formulario enviado:", data);
+            reset();
 
-      const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
-            event.preventDefault();
-            if (!isValidProduct) {
-                  return;
-            };
-            console.log(purchas);
 
-            setPurchas({
-                  purchaseName: "",
-                  purchaseQuantity: 0,
-                  purchasePrice: ""
-            });
+            setTimeout(() => {
+                  console.log("Estado de isValid:", isValid);
+            }, 100);
       };
+
 
       return (
             <div className="w-full mt-5 p-4 bg-white rounded-md shadow-lg">
@@ -50,13 +42,19 @@ const FormFuturePurchases = () => {
                   </div>
 
                   <form
-                        onSubmit={handleSubmit}
+                        onSubmit={handleSubmit(onSubmit)}
                         className="flex items-center justify-center gap-5 p-3">
 
                         <div className="space-y-2">
                               <label htmlFor="purchaseName" className="block text-sm font-semibold text-gray-700">
                                     Nombre del Producto
                               </label>
+
+                              {errors.purchaseName && (
+                                    <p className="text-red-500 text-sm">
+                                          {errors.purchaseName.message}
+                                    </p>
+                              )}
 
                               <div className="inline-flex items-center w-fit border border-green-300 rounded-md overflow-hidden focus-within:ring-2 
                               focus-within:ring-green-700">
@@ -66,13 +64,28 @@ const FormFuturePurchases = () => {
                                                 className="text-green-700"
                                           />
                                     </div>
+
                                     <input
                                           type="text"
                                           id="purchaseName"
                                           placeholder="Ej. Aceite, Pasta, etc."
-                                          className="w-47 px-3 py-2 bg-transparent outline-none text-grray-700 placeholder:text-gray-400"
-                                          value={purchas.purchaseName}
-                                          onChange={(event) => setPurchas({ ...purchas, purchaseName: event.target.value })}
+                                          className="w-47 px-3 py-2 bg-transparent outline-none text-gray-700 placeholder:text-gray-400"
+                                          {...register("purchaseName", {
+                                                required: "El Producto es Obligatorio",
+                                                validate: {
+                                                      notEmpty: (value) =>
+                                                            value.trim() !== "" || "No puedes introducir solo espacios",
+                                                      onlyLettersRegex: (value) =>
+                                                            onlyLettersRegex.test(value.trim()) ||
+                                                            "Solo se permiten letras",
+                                                },
+                                                onChange: (event) => {
+                                                      event.target.value = event.target.value.replace(
+                                                            /[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g,
+                                                            ""
+                                                      );
+                                                },
+                                          })}
                                     />
                               </div>
                         </div>
@@ -82,6 +95,12 @@ const FormFuturePurchases = () => {
                                     Cantidad
                               </label>
 
+                              {errors.purchaseQuantity && (
+                                    <p className="text-red-500 text-sm">
+                                          {errors.purchaseQuantity.message}
+                                    </p>
+                              )}
+
                               <div className="flex items-center w-full border border-green-300 rounded-md overflow-hidden focus-within:ring-2 
                               focus-within:ring-green-700">
                                     <div className="flex items-center justify-center bg-green-200/50 px-3 py-2 border-r border-green-300">
@@ -90,14 +109,20 @@ const FormFuturePurchases = () => {
                                                 className="text-green-700"
                                           />
                                     </div>
+
                                     <input
                                           type="number"
                                           min={1}
                                           id="purchaseQuantity"
                                           placeholder="1"
                                           className="input-number"
-                                          value={purchas.purchaseQuantity}
-                                          onChange={(event) => setPurchas({ ...purchas, purchaseQuantity: +(event.target.value) })}
+                                          {...register("purchaseQuantity", {
+                                                required: "Cantidad Obligatoria",
+                                                valueAsNumber: true,
+                                                validate: (value) =>
+                                                      Number.isInteger(value) && value > 0 ||
+                                                      "Introduce una Cantidad debe ser mayor que 0",
+                                          })}
                                     />
                               </div>
                         </div>
@@ -107,8 +132,13 @@ const FormFuturePurchases = () => {
                                     htmlFor="purchasePrice"
                                     className="block text-sm font-semibold text-gray-700"
                               >
-                                    Precio estimado (opcional)
-                              </label>
+                                    Precio Estimado                               </label>
+
+                              {errors.purchasePrice && (
+                                    <p className="text-red-500 text-sm">
+                                          {errors.purchasePrice.message}
+                                    </p>
+                              )}
 
                               <div className="flex items-center w-full border border-green-300 rounded-md overflow-visible focus-within:ring-2 focus-within:ring-green-700">
 
@@ -116,24 +146,31 @@ const FormFuturePurchases = () => {
                                     <CurrencySelectorButton />
 
                                     {/* Price input */}
+
                                     <input
                                           type="number"
-                                          min={0}
-                                          step="0.01"
                                           id="purchasePrice"
+                                          step="0.01"
                                           placeholder="0.00"
                                           className="input-number placeholder:text-gray-400 no-spinner"
-                                          value={purchas.purchasePrice}
-                                          onChange={(event) => { setPurchas({ ...purchas, purchasePrice: event.target.value }) }}
+                                          {...register("purchasePrice", {
+                                                required: "El precio es obligatorio",
+                                                validate: (value) =>
+                                                      Number(value) > 0 ||
+                                                      "Introduce un precio Válido mayor que 0",
+                                          })}
                                     />
                               </div>
                         </div>
                         <div className="mt-6">
                               <AddButton
-                                    isValidProduct={isValidProduct}
+                                    isValidProduct={isValid}
                               />
                         </div>
                   </form>
+                  <p className="text-red-500">
+                        Estado del formulario: {isValid ? "Válido" : "No válido"}
+                  </p>
             </div>
       )
 }
