@@ -6,7 +6,7 @@ const CartProducts = () => {
       const { totalQuantity } = useProducts();
 
       return (
-            <div className="-mt-5 lg:mt-2 flex bg-green-200/50 rounded-md justify-between items-center w-full 
+            <div className="-mt-5 lg:mt-2 flex rounded-md justify-between items-center w-full 
              text-shadow-lg font-bold">
                   <div className="flex items-center gap-2">
                         <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
@@ -25,7 +25,6 @@ const CartProducts = () => {
                               <BsCart3 size={25} className="text-blue-900" />
                               {totalQuantity}
                               <span className="text-sm text-gray-600">Productos</span>
-
                         </div>
                   </div>
             </div>

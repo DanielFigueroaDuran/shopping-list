@@ -56,7 +56,7 @@ const AdminSidebar = () => {
                                           }
                                     >
                                           <MdHistory size={20} />
-                                          Historial
+                                          Resumen de Compras
                                     </NavLink>
                               </li>
                         </ul>

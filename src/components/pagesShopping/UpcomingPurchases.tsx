@@ -3,8 +3,8 @@ import FormFuturePurchases from "../FormFuturePurchases";
 
 const UpcomingPurchases = () => {
       return (
-            <div className="w-full mt-2 p-2">
-                  <div className="bg-green-200/50 px-6 py-2 rounded-md flex items-center justify-between">
+            <div className="w-full h-screen p-2 bg-green-200/50">
+                  <div className=" px-6 py-2 rounded-md flex items-center justify-between">
                         <div className="flex items-center gap-10">
                               <div className="bg-blue-300/20 shadow-md rounded-lg p-3">
                                     <TbCalendarWeekFilled size={40} className="text-blue-900" />

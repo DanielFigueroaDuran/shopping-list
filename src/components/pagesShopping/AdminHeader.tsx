@@ -9,12 +9,12 @@ const AdminHeader = () => {
       const isValidProduct = state.products.length > 0;
 
       return (
-            <main className="flex flex-col w-full min-h-full p-2">
+            <main className="flex flex-col w-full min-h-full p-2 bg-green-200/50">
 
                   <CartProducts />
                   <ProductForm />
 
-                  <div className="shadow-2xl rounded-sm mt-5 ">
+                  <div className="shadow-2xl rounded-sm mt-5">
                         {isValidProduct ? <ProductTable /> : ' No hay Articulos a la lista de Compras'}
                   </div>
             </main>

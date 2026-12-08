@@ -7,7 +7,6 @@ import DeleteModal from './DeleteModal';
 
 const ProductForm = () => {
       const [nameProduct, setNameProduct] = useState("");
-
       const [showResetModal, setShowResetModal] = useState(false);
       const [price, setPrice] = useState("");
       const { state, dispatch } = useProducts();
@@ -48,7 +47,7 @@ const ProductForm = () => {
 
       return (
             <>
-                  <div className="w-full mt-4 shadow-2xl p-4 rounded-sm">
+                  <div className="w-full mt-4 bg-white shadow-2xl p-4 rounded-sm">
                         <h2 className="text-shadow-lg font-bold">Agregar Articulos</h2>
                         <form
                               onSubmit={handleSubmit}
