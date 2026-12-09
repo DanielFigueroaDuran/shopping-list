@@ -1,17 +1,19 @@
 import { RiAddFill } from "react-icons/ri"
 
 type AddButtonProps = {
-      isValidProduct: boolean,
+      isValid: boolean,
+      isSubmitting: boolean,
+      submitted: boolean
 
 };
 
-const AddButton = ({ isValidProduct }: AddButtonProps) => {
+const AddButton = ({ isValid, isSubmitting, submitted }: AddButtonProps) => {
       return (
             <button
                   type="submit"
-                  disabled={isValidProduct}
+                  disabled={!isValid || isSubmitting || submitted}
                   className={`flex  h-fit  items-center gap-2 px-5 py-2 rounded-lg
-                                     ${isValidProduct
+                                     ${isValid && !isSubmitting && !submitted
                               ? "cursor-pointer text-white bg-green-500 hover:bg-green-700"
                               : "bg-green-200 text-slate-400 cursor-not-allowed opacity-40"}
                                       `}

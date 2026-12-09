@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { LuShoppingBasket } from "react-icons/lu"
 import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
+import { useState } from "react";
 import AddButton from "./AddButton";
 
 type Purchase = {
@@ -11,7 +12,7 @@ type Purchase = {
 };
 
 const FormFuturePurchases = () => {
-
+      const [submitted, setSubmitted] = useState(false);
       const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset } = useForm<Purchase>({
             mode: "onChange",
             defaultValues: {
@@ -25,12 +26,10 @@ const FormFuturePurchases = () => {
 
       const onSubmit = async (data: Purchase) => {
             console.log("Formulario enviado:", data);
+
+            setSubmitted(true);
             reset();
 
-
-            setTimeout(() => {
-                  console.log("Estado de isValid:", isValid);
-            }, 100);
       };
 
 
@@ -76,10 +75,11 @@ const FormFuturePurchases = () => {
                                                       notEmpty: (value) =>
                                                             value.trim() !== "" || "No puedes introducir solo espacios",
                                                       onlyLettersRegex: (value) =>
-                                                            onlyLettersRegex.test(value.trim()) ||
-                                                            "Solo se permiten letras",
+                                                            onlyLettersRegex.test(value.trim()) || "Solo se permiten letras",
                                                 },
                                                 onChange: (event) => {
+                                                      setSubmitted(false);
+
                                                       event.target.value = event.target.value.replace(
                                                             /[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g,
                                                             ""
@@ -122,6 +122,7 @@ const FormFuturePurchases = () => {
                                                 validate: (value) =>
                                                       Number.isInteger(value) && value > 0 ||
                                                       "Introduce una Cantidad debe ser mayor que 0",
+                                                onChange: () => setSubmitted(false),
                                           })}
                                     />
                               </div>
@@ -158,19 +159,19 @@ const FormFuturePurchases = () => {
                                                 validate: (value) =>
                                                       Number(value) > 0 ||
                                                       "Introduce un precio Válido mayor que 0",
+                                                onChange: () => setSubmitted(false),
                                           })}
                                     />
                               </div>
                         </div>
                         <div className="mt-6">
                               <AddButton
-                                    isValidProduct={isValid}
+                                    isValid={isValid}
+                                    isSubmitting={isSubmitting}
+                                    submitted={submitted}
                               />
                         </div>
                   </form>
-                  <p className="text-red-500">
-                        Estado del formulario: {isValid ? "Válido" : "No válido"}
-                  </p>
             </div>
       )
 }
