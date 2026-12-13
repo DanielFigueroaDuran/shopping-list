@@ -2,9 +2,13 @@ import React, { createContext, useEffect, useReducer, useState, type Dispatch } 
 import { productsReducer, initialState, type ProductActions, type ProductState } from "@/reducers/products-reducers";
 import type { Products } from "@/types";
 
+export type Currency = "--" | "EUR" | "USD";
+
 type ProductsContextProps = {
       state: ProductState,
       dispatch: Dispatch<ProductActions>,
+      currency: string,
+      setCurrency: React.Dispatch<React.SetStateAction<Currency>>,
       totalQuantity: number,
       productToDelete: Products | null,
       setProductToDelete: React.Dispatch<React.SetStateAction<Products | null>>,
@@ -20,6 +24,7 @@ export const ProductsProvider = ({ children }: ProductsProviderProps) => {
 
       const [state, dispatch] = useReducer(productsReducer, initialState);
       const [productToDelete, setProductToDelete] = useState<Products | null>(null);
+      const [currency, setCurrency] = useState<Currency>("--");
       const totalQuantity = state.products.reduce((total, product) => total + product.quantity, 0);
 
       useEffect(() => {
@@ -29,6 +34,8 @@ export const ProductsProvider = ({ children }: ProductsProviderProps) => {
       return (
             <ProductsContext.Provider value={{
                   state,
+                  currency,
+                  setCurrency,
                   dispatch,
                   totalQuantity,
                   productToDelete,

@@ -1,9 +1,12 @@
+import type { Currency } from "@/context/ProductsContext";
+import { useProducts } from "@/hooks/useProducts";
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 
 const CurrencySelectorButton = () => {
-      const [currency, setCurrency] = useState("EUR");
+      // const [currency, setCurrency] = useState("--");
+      const { currency, setCurrency } = useProducts();
       const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
       const currencyRef = useRef<HTMLDivElement>(null);
 
@@ -18,10 +21,12 @@ const CurrencySelectorButton = () => {
             return () => {
                   document.removeEventListener("mousedown", handleClickOutside);
             };
-      }), []
-      const currencies = [
+      }, [])
+
+      const currencies: { value: Currency; label: string }[] = [
+            { value: "--", label: "--" },
             { value: "EUR", label: "€" },
-            { value: "USD", label: "$" },
+            { value: "USD", label: "$" }
       ];
 
       return (
@@ -33,10 +38,10 @@ const CurrencySelectorButton = () => {
                   <button
                         type="button"
                         onClick={() => setIsCurrencyOpen((prev) => !prev)}
-                        className="flex items-center gap-1 px-3 py-2 text-green-700 font-semibold
+                        className="flex items-center gap-1 px-3 py-3 text-green-700 font-semibold
                                                 outline-none focus:outline-none"
                   >
-                        {currency === "EUR" ? "€" : "$"}
+                        {currency === "--" ? "--" : currency === "EUR" ? "€" : "$"}
                         <ChevronDown size={16} />
                   </button>
 
@@ -68,8 +73,9 @@ const CurrencySelectorButton = () => {
                                     </button>
                               ))}
                         </div>
-                  )}
-            </div>
+                  )
+                  }
+            </div >
       )
 }
 

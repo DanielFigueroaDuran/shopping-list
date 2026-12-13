@@ -1,9 +1,10 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { LuShoppingBasket } from "react-icons/lu"
 import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
-import { useState } from "react";
 import AddButton from "./AddButton";
+import ErrorMessage from "./ErrorMessage";
 
 type Purchase = {
       purchaseName: string,
@@ -24,7 +25,7 @@ const FormFuturePurchases = () => {
 
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
 
-      const onSubmit = async (data: Purchase) => {
+      const onSubmit = (data: Purchase) => {
             console.log("Formulario enviado:", data);
 
             setSubmitted(true);
@@ -42,40 +43,37 @@ const FormFuturePurchases = () => {
 
                   <form
                         onSubmit={handleSubmit(onSubmit)}
-                        className="flex items-center justify-center gap-5 p-3">
-
-                        <div className="space-y-2">
-                              <label htmlFor="purchaseName" className="block text-sm font-semibold text-gray-700">
+                        className="grid grid-cols-1 md:grid-cols-12 gap-x-5 gap-y-3 p-3 items-start"
+                  >
+                        <div className="md:col-span-4 min-w-0 flex flex-col">
+                              <label htmlFor="purchaseName" className="block text-sm font-semibold text-gray-700 mb-2">
                                     Nombre del Producto
                               </label>
-
-                              {errors.purchaseName && (
-                                    <p className="text-red-500 text-sm">
-                                          {errors.purchaseName.message}
-                                    </p>
-                              )}
-
-                              <div className="inline-flex items-center w-fit border border-green-300 rounded-md overflow-hidden focus-within:ring-2 
-                              focus-within:ring-green-700">
-                                    <div className="flex items-center justify-center bg-green-200/50 px-3 py-2 border-r border-green-300">
+                              <div className={`flex items-center w-full h-12 rounded-md border overflow-hidden
+                                    ${errors.purchaseName
+                                          ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
+                                          : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
+                                    }
+                                    `}>
+                                    <div className="flex items-center justify-center bg-green-200/50 px-3 h-full border-r ">
                                           <RiBox3Line
                                                 size={22}
                                                 className="text-green-700"
                                           />
                                     </div>
-
                                     <input
                                           type="text"
                                           id="purchaseName"
                                           placeholder="Ej. Aceite, Pasta, etc."
-                                          className="w-47 px-3 py-2 bg-transparent outline-none text-gray-700 placeholder:text-gray-400"
+                                          className="w-full min-w-0 px-3 py-2 bg-transparent outline-none
+                                                      text-gray-700 placeholder:text-gray-400"
                                           {...register("purchaseName", {
                                                 required: "El Producto es Obligatorio",
                                                 validate: {
                                                       notEmpty: (value) =>
-                                                            value.trim() !== "" || "No puedes introducir solo espacios",
+                                                            value.trim() !== "" || "No introducir solo espacios",
                                                       onlyLettersRegex: (value) =>
-                                                            onlyLettersRegex.test(value.trim()) || "Solo se permiten letras",
+                                                            onlyLettersRegex.test(value.trim()) || "Solo letras",
                                                 },
                                                 onChange: (event) => {
                                                       setSubmitted(false);
@@ -88,34 +86,27 @@ const FormFuturePurchases = () => {
                                           })}
                                     />
                               </div>
+                              <ErrorMessage message={errors.purchaseName?.message} />
                         </div>
-
-                        <div className="space-y-2">
-                              <label htmlFor="purchaseQuantity" className="block text-sm font-semibold text-gray-700">
+                        <div className="md:col-span-2 min-w-0 flex flex-col">
+                              <label className="block text-sm font-semibold text-gray-700 mb-2">
                                     Cantidad
                               </label>
-
-                              {errors.purchaseQuantity && (
-                                    <p className="text-red-500 text-sm">
-                                          {errors.purchaseQuantity.message}
-                                    </p>
-                              )}
-
-                              <div className="flex items-center w-full border border-green-300 rounded-md overflow-hidden focus-within:ring-2 
-                              focus-within:ring-green-700">
-                                    <div className="flex items-center justify-center bg-green-200/50 px-3 py-2 border-r border-green-300">
-                                          <LuShoppingBasket
-                                                size={22}
-                                                className="text-green-700"
-                                          />
+                              <div className={`flex items-center h-12 rounded-md border overflow-hidden
+                                    ${errors.purchaseQuantity
+                                          ? "border-green-200 focus-within:ring-2 focus-within:ring-red-700"
+                                          : "border-green-200 focus-within:ring-2 focus-within:ring-green-700"
+                                    }
+                                    `}>
+                                    <div className="flex items-center justify-center bg-green-200/50 px-3 h-full border-r border-purple-200">
+                                          <LuShoppingBasket size={22} className="text-green-700" />
                                     </div>
-
                                     <input
                                           type="number"
                                           min={1}
                                           id="purchaseQuantity"
                                           placeholder="1"
-                                          className="input-number"
+                                          className=" w-full p-3 y-2 outline-none bg-transparent text-center input-number "
                                           {...register("purchaseQuantity", {
                                                 required: "Cantidad Obligatoria",
                                                 valueAsNumber: true,
@@ -126,22 +117,21 @@ const FormFuturePurchases = () => {
                                           })}
                                     />
                               </div>
+                              <ErrorMessage message={errors.purchaseQuantity?.message} />
                         </div>
-
-                        <div className="space-y-2">
+                        <div className="md:col-span-4 min-w-0 flex flex-col">
                               <label
                                     htmlFor="purchasePrice"
-                                    className="block text-sm font-semibold text-gray-700"
+                                    className="block text-sm font-semibold text-gray-700 mb-2"
                               >
-                                    Precio Estimado                               </label>
+                                    Precio Estimado
+                              </label>
 
-                              {errors.purchasePrice && (
-                                    <p className="text-red-500 text-sm">
-                                          {errors.purchasePrice.message}
-                                    </p>
-                              )}
-
-                              <div className="flex items-center w-full border border-green-300 rounded-md overflow-visible focus-within:ring-2 focus-within:ring-green-700">
+                              <div className={`flex items-center h-12 w-full rounded-md overflow-visible border
+                                     ${errors.purchasePrice
+                                          ? "border-red-400 focus-within:ring-2 focus-within:ring-red-200"
+                                          : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
+                                    }`}>
 
                                     {/* Currency selector */}
                                     <CurrencySelectorButton />
@@ -163,16 +153,17 @@ const FormFuturePurchases = () => {
                                           })}
                                     />
                               </div>
+                              <ErrorMessage message={errors.purchasePrice?.message} />
                         </div>
-                        <div className="mt-6">
+                        <div className="mt-8">
                               <AddButton
                                     isValid={isValid}
                                     isSubmitting={isSubmitting}
                                     submitted={submitted}
                               />
                         </div>
-                  </form>
-            </div>
+                  </form >
+            </div >
       )
 }
 

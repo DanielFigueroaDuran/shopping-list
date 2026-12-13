@@ -47,7 +47,7 @@ const AdminSidebar = () => {
                               </li>
                               <li>
                                     <NavLink
-                                          to="/historial"
+                                          to="/resumen-compras"
                                           className={({ isActive }) =>
                                                 `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
                                                       ? "text-green-600 bg-gray-100"
