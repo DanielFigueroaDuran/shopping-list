@@ -1,13 +1,12 @@
 import React, { createContext, useEffect, useReducer, useState, type Dispatch } from "react";
 import { productsReducer, initialState, type ProductActions, type ProductState } from "@/reducers/products-reducers";
-import type { Products } from "@/types";
+import type { Currency, Products } from "@/types";
 
-export type Currency = "--" | "EUR" | "USD";
 
 type ProductsContextProps = {
       state: ProductState,
       dispatch: Dispatch<ProductActions>,
-      currency: string,
+      currency: Currency,
       setCurrency: React.Dispatch<React.SetStateAction<Currency>>,
       totalQuantity: number,
       productToDelete: Products | null,

@@ -27,7 +27,7 @@ const ProductItems = ({ product, setProductToDelete }: ProductItemsProps) => {
 
                   <td className="p-3 text-sm text-gray-700 text-center">
                         <span className="p-2">
-                              {product.price.toFixed(2)} €
+                              {product.price.toFixed(2)} {product.currency}
                         </span>
                   </td>
 
@@ -59,7 +59,7 @@ const ProductItems = ({ product, setProductToDelete }: ProductItemsProps) => {
                   </td>
 
                   <td className="p-3 text-sm text-gray-700 text-center">
-                        {(product.price * product.quantity).toFixed(2)} €
+                        {(product.price * product.quantity).toFixed(2)} {product.currency}
                   </td>
             </tr>
       )

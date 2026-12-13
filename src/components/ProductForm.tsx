@@ -1,14 +1,15 @@
-import { v4 as uuidv4 } from 'uuid';
-import { useProducts } from "@/hooks/useProducts";
 import { useState } from "react";
-import { MdOutlineEuro } from "react-icons/md"
-import { RiAddFill } from "react-icons/ri"
-import DeleteModal from './DeleteModal';
 import { useForm } from 'react-hook-form';
+import { v4 as uuidv4 } from 'uuid';
+import { RiAddFill } from "react-icons/ri"
+import { useProducts } from "@/hooks/useProducts";
+import DeleteModal from './DeleteModal';
 import ErrorMessage from './ErrorMessage';
 import CurrencySelectorButton from './CurrencySelectorButton';
 import AddButton from './AddButton';
-import type { Currency } from '@/context/ProductsContext';
+import ResetButton from './ResetButton';
+import type { Currency } from "@/types";
+
 
 type Product = {
       nameProduct: string,
@@ -18,16 +19,11 @@ type Product = {
 
 const ProductForm = () => {
       const [submitted, setSubmitted] = useState(false);
-      // const [product, setProduct] = useState<Product>({
-      //       nameProduct: "",
-      //       currency: "--",
-      //       price: ""
-      // });
       const [showResetModal, setShowResetModal] = useState(false);
-      const { state, dispatch } = useProducts();
+      const { dispatch } = useProducts();
       const { register, handleSubmit,
             formState: { errors, isValid, isSubmitting },
-            reset, setValue, watch, trigger } = useForm<Product>({
+            reset, setValue, watch } = useForm<Product>({
                   mode: "onChange",
                   defaultValues: {
                         nameProduct: "",
@@ -40,18 +36,17 @@ const ProductForm = () => {
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
 
       const onSubmit = (data: Product) => {
-            console.log(data);
 
-
-            // dispatch({
-            //       type: "add-product",
-            //       payload: {
-            //             id: uuidv4(),
-            //             name: data.nameProduct.trim(),
-            //             price: +(data.product.price),
-            //             quantity: 1,
-            //       },
-            // });
+            dispatch({
+                  type: "add-product",
+                  payload: {
+                        id: uuidv4(),
+                        name: data.nameProduct.trim(),
+                        price: +(data.price),
+                        currency: data.currency,
+                        quantity: 1,
+                  },
+            });
 
             // Clear the fields after adding the product
             setSubmitted(true);
@@ -64,7 +59,7 @@ const ProductForm = () => {
                         <h2 className="text-shadow-lg font-bold">Agregar Articulos</h2>
                         <form
                               onSubmit={handleSubmit(onSubmit)}
-                              className="grid grid-cols-1 md:grid-cols-12 gap-x-5 gap-y-3 p-3 items-start"
+                              className="grid grid-cols-1 md:grid-cols-12 gap-x-5 gap-y-3 p-3 items-center"
                         >
                               <div className="md:col-span-4 min-w-0 flex flex-col">
                                     <label htmlFor="nameProduct" className="text-sm font-semibold">
@@ -115,7 +110,7 @@ const ProductForm = () => {
                                     </label>
 
                                     <div className={`flex items-center w-full h-12 rounded-md border overflow-visible
-                                    ${errors.price
+                                    ${errors.price || errors.currency
                                                 ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
                                                 : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
                                           }
@@ -158,25 +153,16 @@ const ProductForm = () => {
                                     <ErrorMessage message={errors.currency?.message} />
                                     <ErrorMessage message={errors.price?.message} />
                               </div>
-                              <div className="flex gap-4 justify-center lg:justify-start">
+                              <div className="md:col-span-4 min-w-0 flex gap-4 mt-5 ">
                                     <AddButton
                                           isValid={isValid}
                                           isSubmitting={isSubmitting}
                                           submitted={submitted}
                                     />
-                                    <button
-                                          type='button'
-                                          disabled={state.products.length === 0}
-                                          className={`px-4 py-2 rounded-lg
-                                                ${(state.products.length > 0)
-                                                      ? "cursor-pointer text-white bg-red-500 hover:bg-red-700"
-                                                      : "bg-red-200 text-slate-400 cursor-not-allowed opacity-40"
-                                                }
-                                                `}
-                                          onClick={() => setShowResetModal(true)}
-                                    >
-                                          Limpiar Lista
-                                    </button>
+
+                                    <ResetButton
+                                          setShowResetModal={setShowResetModal}
+                                    />
                               </div>
                         </form >
                         {showResetModal && (
@@ -199,4 +185,4 @@ const ProductForm = () => {
       )
 }
 
-export default ProductForm 
+export default ProductForm

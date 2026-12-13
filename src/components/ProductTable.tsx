@@ -70,10 +70,10 @@ const ProductTable = () => {
                                     {/* Row for Mobile (colSpan 3) */}
                                     <tr className=" border-t-2 border-gray-300 md:hidden">
                                           <td colSpan={3} className="p-4 text-center font-semibold text-gray-700">
-                                                Total: {total.toFixed(2)} €
+                                                Total: {total.toFixed(2)} {state.products.map((product) => product.currency)}
                                           </td>
                                           <td className="p-4 text-left font-black text-lg">
-                                                {total.toFixed(2)} €
+                                                {total.toFixed(2)} {state.products.map((product) => product.currency)}
                                           </td>
                                     </tr>
 
@@ -83,7 +83,7 @@ const ProductTable = () => {
                                                 Total:
                                           </td>
                                           <td className="p-4 text-right font-black text-lg">
-                                                {total.toFixed(2)} €
+                                                {total.toFixed(2)} {state.products.map((product) => product.currency)}
                                           </td>
                                     </tr>
 

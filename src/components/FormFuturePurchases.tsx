@@ -5,7 +5,7 @@ import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
 import AddButton from "./AddButton";
 import ErrorMessage from "./ErrorMessage";
-import type { Currency } from "@/context/ProductsContext";
+import type { Currency } from "@/types";
 
 
 type Purchase = {
