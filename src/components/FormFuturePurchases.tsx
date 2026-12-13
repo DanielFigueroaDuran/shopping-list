@@ -5,24 +5,29 @@ import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
 import AddButton from "./AddButton";
 import ErrorMessage from "./ErrorMessage";
+import type { Currency } from "@/context/ProductsContext";
+
 
 type Purchase = {
       purchaseName: string,
       purchaseQuantity: number,
+      currency: Currency,
       purchasePrice: string
 };
 
 const FormFuturePurchases = () => {
       const [submitted, setSubmitted] = useState(false);
-      const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset } = useForm<Purchase>({
+      const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, watch } = useForm<Purchase>({
             mode: "onChange",
             defaultValues: {
                   purchaseName: "",
                   purchaseQuantity: 0,
+                  currency: "--",
                   purchasePrice: "",
             }
       });
 
+      const selectedCurrency = watch("currency");
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
 
       const onSubmit = (data: Purchase) => {
@@ -134,7 +139,17 @@ const FormFuturePurchases = () => {
                                     }`}>
 
                                     {/* Currency selector */}
-                                    <CurrencySelectorButton />
+                                    <CurrencySelectorButton
+                                          currency={selectedCurrency}
+                                          onCurrencyChange={(value) => {
+                                                setValue("currency", value, {
+                                                      shouldValidate: true,
+                                                      shouldDirty: true
+                                                });
+
+                                                setSubmitted(false);
+                                          }}
+                                    />
 
                                     {/* Price input */}
 

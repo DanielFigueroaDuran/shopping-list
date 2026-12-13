@@ -3,10 +3,13 @@ import { useProducts } from "@/hooks/useProducts";
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+type CurrencySelectorButtonProps = {
+      currency: Currency,
+      onCurrencyChange: (value: Currency) => void
+}
 
-const CurrencySelectorButton = () => {
-      // const [currency, setCurrency] = useState("--");
-      const { currency, setCurrency } = useProducts();
+const CurrencySelectorButton = ({ currency, onCurrencyChange }: CurrencySelectorButtonProps) => {
+      //const { currency, setCurrency } = useProducts();
       const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
       const currencyRef = useRef<HTMLDivElement>(null);
 
@@ -55,7 +58,7 @@ const CurrencySelectorButton = () => {
                                           key={item.value}
                                           type="button"
                                           onClick={() => {
-                                                setCurrency(item.value);
+                                                onCurrencyChange(item.value);
                                                 setIsCurrencyOpen(false);
                                           }}
                                           className={`w-full flex items-center justify-center gap-1 px-3 py-2 

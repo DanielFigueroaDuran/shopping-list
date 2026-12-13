@@ -8,30 +8,34 @@ import { useForm } from 'react-hook-form';
 import ErrorMessage from './ErrorMessage';
 import CurrencySelectorButton from './CurrencySelectorButton';
 import AddButton from './AddButton';
+import type { Currency } from '@/context/ProductsContext';
 
 type Product = {
       nameProduct: string,
-      currency: string,
+      currency: Currency,
       price: string
 }
 
 const ProductForm = () => {
       const [submitted, setSubmitted] = useState(false);
-      const [product, setProduct] = useState<Product>({
-            nameProduct: "",
-            currency: "",
-            price: ""
-      });
+      // const [product, setProduct] = useState<Product>({
+      //       nameProduct: "",
+      //       currency: "--",
+      //       price: ""
+      // });
       const [showResetModal, setShowResetModal] = useState(false);
       const { state, dispatch } = useProducts();
-      const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset } = useForm<Product>({
-            mode: "onChange",
-            defaultValues: {
-                  nameProduct: "",
-                  price: ""
-            }
-      });
-
+      const { register, handleSubmit,
+            formState: { errors, isValid, isSubmitting },
+            reset, setValue, watch, trigger } = useForm<Product>({
+                  mode: "onChange",
+                  defaultValues: {
+                        nameProduct: "",
+                        price: "",
+                        currency: "--"
+                  }
+            });
+      const selectedCurrency = watch("currency");
       // Expression that only allows letters (including accented characters and 'ñ') and spaces
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
 
@@ -43,8 +47,8 @@ const ProductForm = () => {
             //       type: "add-product",
             //       payload: {
             //             id: uuidv4(),
-            //             name: product.nameProduct.trim(),
-            //             price: +(product.price),
+            //             name: data.nameProduct.trim(),
+            //             price: +(data.product.price),
             //             quantity: 1,
             //       },
             // });
@@ -117,7 +121,25 @@ const ProductForm = () => {
                                           }
                                     `}>
                                           {/* Currency selector */}
-                                          <CurrencySelectorButton />
+                                          <CurrencySelectorButton
+                                                currency={selectedCurrency}
+                                                onCurrencyChange={(value) => {
+                                                      setValue("currency", value, {
+                                                            shouldValidate: true,
+                                                            shouldDirty: true
+                                                      });
+
+                                                      setSubmitted(false);
+                                                }}
+                                          />
+                                          {/* Price currency */}
+                                          <input
+                                                type="hidden"
+                                                {...register("currency", {
+                                                      validate: (value) =>
+                                                            value !== "--" || "Selecciona una moneda"
+                                                })}
+                                          />
 
                                           {/* Price input */}
                                           <input type="number"
@@ -133,21 +155,10 @@ const ProductForm = () => {
                                                 })}
                                           />
                                     </div>
+                                    <ErrorMessage message={errors.currency?.message} />
                                     <ErrorMessage message={errors.price?.message} />
                               </div>
                               <div className="flex gap-4 justify-center lg:justify-start">
-                                    {/* <button
-                                          type="submit"
-                                          disabled={!isValidProduct}
-                                          className={`flex items-center gap-2 px-5 py-2 rounded-lg
-                                    ${isValidProduct
-                                                      ? "cursor-pointer text-white bg-green-500 hover:bg-green-700"
-                                                      : "bg-green-200 text-slate-400 cursor-not-allowed opacity-40"}
-                                          `}
-                                    >
-                                          <RiAddFill />
-                                          Agregar
-                                    </button> */}
                                     <AddButton
                                           isValid={isValid}
                                           isSubmitting={isSubmitting}
