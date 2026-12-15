@@ -20,7 +20,8 @@ type Product = {
 const ProductForm = () => {
       const [submitted, setSubmitted] = useState(false);
       const [showResetModal, setShowResetModal] = useState(false);
-      const { dispatch } = useProducts();
+      const { state, dispatch } = useProducts();
+      const [formError, setFormError] = useState("");
       const { register, handleSubmit,
             formState: { errors, isValid, isSubmitting },
             reset, setValue, watch } = useForm<Product>({
@@ -35,7 +36,27 @@ const ProductForm = () => {
       // Expression that only allows letters (including accented characters and 'ñ') and spaces
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
 
+
+
       const onSubmit = (data: Product) => {
+            if (state.products.length > 0 && state.products[0].currency !== data.currency) {
+                  setFormError(`Utilizas ${state.products[0].currency}. 
+                  No puedes agregar otra moneda.`);
+
+                  return;
+            };
+
+            //  2.Ensure that the same product is not added
+            const productExists = state.products.some(
+                  (products) =>
+                        products.name.toLowerCase() ===
+                        data.nameProduct.trim().toLowerCase()
+            );
+
+            if (productExists) {
+                  setFormError("Este producto ya está agregado.");
+                  return;
+            }
 
             dispatch({
                   type: "add-product",
@@ -49,6 +70,7 @@ const ProductForm = () => {
             });
 
             // Clear the fields after adding the product
+            setFormError("");
             setSubmitted(true);
             reset();
       };
@@ -152,6 +174,7 @@ const ProductForm = () => {
                                     </div>
                                     <ErrorMessage message={errors.currency?.message} />
                                     <ErrorMessage message={errors.price?.message} />
+                                    <ErrorMessage message={formError} />
                               </div>
                               <div className="md:col-span-4 min-w-0 flex gap-4 mt-5 ">
                                     <AddButton
