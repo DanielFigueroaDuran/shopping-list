@@ -8,4 +8,10 @@ export type Products = {
       quantity: number,
 };
 
+export type Product = {
+      nameProduct: string,
+      currency: Currency,
+      price: string
+}
+
 export type DraftProduct = Omit<Products, 'id'>;

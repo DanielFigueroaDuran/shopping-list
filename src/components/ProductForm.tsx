@@ -8,14 +8,8 @@ import ErrorMessage from './ErrorMessage';
 import CurrencySelectorButton from './CurrencySelectorButton';
 import AddButton from './AddButton';
 import ResetButton from './ResetButton';
-import type { Currency } from "@/types";
-
-
-type Product = {
-      nameProduct: string,
-      currency: Currency,
-      price: string
-}
+import type { Product } from "@/types";
+import { validateProduct } from "@/utlis/productValidations";
 
 const ProductForm = () => {
       const [submitted, setSubmitted] = useState(false);
@@ -39,24 +33,12 @@ const ProductForm = () => {
 
 
       const onSubmit = (data: Product) => {
-            if (state.products.length > 0 && state.products[0].currency !== data.currency) {
-                  setFormError(`Utilizas ${state.products[0].currency}. 
-                  No puedes agregar otra moneda.`);
+            const validation = validateProduct(data, state.products);
 
-                  return;
+            if (!validation.isValid) {
+                  setFormError(validation.error);
+                  return
             };
-
-            //  2.Ensure that the same product is not added
-            const productExists = state.products.some(
-                  (products) =>
-                        products.name.toLowerCase() ===
-                        data.nameProduct.trim().toLowerCase()
-            );
-
-            if (productExists) {
-                  setFormError("Este producto ya está agregado.");
-                  return;
-            }
 
             dispatch({
                   type: "add-product",
@@ -81,111 +63,123 @@ const ProductForm = () => {
                         <h2 className="text-shadow-lg font-bold">Agregar Articulos</h2>
                         <form
                               onSubmit={handleSubmit(onSubmit)}
-                              className="grid grid-cols-1 md:grid-cols-12 gap-x-5 gap-y-3 p-3 items-center"
                         >
-                              <div className="md:col-span-4 min-w-0 flex flex-col">
-                                    <label htmlFor="nameProduct" className="text-sm font-semibold">
-                                          Articulo
-                                    </label>
-                                    <div className={`flex items-center w-full h-12 rounded-md border overflow-hidden
-                                    ${errors.nameProduct
-                                                ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
-                                                : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
-                                          }
-                                    `}>
-                                          <div className="flex items-center justify-center bg-green-200/50 px-3 h-full border-r ">
-                                                <RiAddFill
-                                                      size={22}
-                                                      className="text-green-700"
-                                                />
-                                          </div>
-                                          <input
-                                                id="nameProduct"
-                                                type="text"
-                                                placeholder="Agregar articulos"
-                                                className="w-full min-w-0 px-3 py-2 bg-transparent outline-none
-                                                      text-gray-700 placeholder:text-gray-400"
-                                                {...register("nameProduct", {
-                                                      required: "El artículo es obligatorio",
-                                                      validate: {
-                                                            notEmpty: (value) =>
-                                                                  value.trim() !== "" || "No introducir solo espacios",
-                                                            onlyLettersRegex: (value) =>
-                                                                  onlyLettersRegex.test(value.trim()) || "Solo letras"
-                                                      },
-                                                      onChange: (event) => {
-                                                            setSubmitted(false);
-                                                            event.target.value.replace(
-                                                                  /[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g,
-                                                                  ""
-                                                            );
-                                                      },
-                                                })}
-                                          />
-                                    </div>
+                              <span className="hidden md:flex gap-30 ">
                                     <ErrorMessage message={errors.nameProduct?.message} />
-                              </div>
-
-                              <div className="md:col-span-4 min-w-0 flex flex-col">
-                                    <label htmlFor="price" className="text-sm font-semibold">
-                                          Precio:
-                                    </label>
-
-                                    <div className={`flex items-center w-full h-12 rounded-md border overflow-visible
-                                    ${errors.price || errors.currency
-                                                ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
-                                                : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
-                                          }
-                                    `}>
-                                          {/* Currency selector */}
-                                          <CurrencySelectorButton
-                                                currency={selectedCurrency}
-                                                onCurrencyChange={(value) => {
-                                                      setValue("currency", value, {
-                                                            shouldValidate: true,
-                                                            shouldDirty: true
-                                                      });
-
-                                                      setSubmitted(false);
-                                                }}
-                                          />
-                                          {/* Price currency */}
-                                          <input
-                                                type="hidden"
-                                                {...register("currency", {
-                                                      validate: (value) =>
-                                                            value !== "--" || "Selecciona una moneda"
-                                                })}
-                                          />
-
-                                          {/* Price input */}
-                                          <input type="number"
-                                                id='price'
-                                                step='0.01'
-                                                placeholder='0.00'
-                                                className='input-number placeholder:text-gray-400 no-spinner'
-                                                {...register("price", {
-                                                      required: "El precio es obligatorio",
-                                                      validate: (value) =>
-                                                            Number(value) > 0 || "Introduce un precio Válido mayor que 0",
-                                                      onChange: () => setSubmitted(false)
-                                                })}
-                                          />
-                                    </div>
                                     <ErrorMessage message={errors.currency?.message} />
                                     <ErrorMessage message={errors.price?.message} />
                                     <ErrorMessage message={formError} />
-                              </div>
-                              <div className="md:col-span-4 min-w-0 flex gap-4 mt-5 ">
-                                    <AddButton
-                                          isValid={isValid}
-                                          isSubmitting={isSubmitting}
-                                          submitted={submitted}
-                                    />
+                              </span>
+                              <div className="border-2 grid grid-cols-1 md:grid-cols-12 gap-x-5 gap-y-3 p-3 items-center">
 
-                                    <ResetButton
-                                          setShowResetModal={setShowResetModal}
-                                    />
+                                    <div className="md:col-span-4 min-w-0 flex flex-col">
+                                          <label htmlFor="nameProduct" className="text-sm font-semibold">
+                                                Articulo
+                                          </label>
+                                          <div className={`flex items-center w-full h-12 rounded-md border overflow-hidden
+                                    ${errors.nameProduct
+                                                      ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
+                                                      : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
+                                                }
+                                    `}>
+                                                <div className="flex items-center justify-center bg-green-200/50 px-3 h-full border-r ">
+                                                      <RiAddFill
+                                                            size={22}
+                                                            className="text-green-700"
+                                                      />
+                                                </div>
+                                                <input
+                                                      id="nameProduct"
+                                                      type="text"
+                                                      placeholder="Agregar articulos"
+                                                      className="w-full min-w-0 px-3 py-2 bg-transparent outline-none
+                                                      text-gray-700 placeholder:text-gray-400"
+                                                      {...register("nameProduct", {
+                                                            required: "El artículo es obligatorio",
+                                                            validate: {
+                                                                  notEmpty: (value) =>
+                                                                        value.trim() !== "" || "No introducir solo espacios",
+                                                                  onlyLettersRegex: (value) =>
+                                                                        onlyLettersRegex.test(value.trim()) || "Solo letras"
+                                                            },
+                                                            onChange: (event) => {
+                                                                  setSubmitted(false);
+                                                                  event.target.value.replace(
+                                                                        /[^A-Za-zÁÉÍÓÚáéíóúÑñ\s]/g,
+                                                                        ""
+                                                                  );
+                                                            },
+                                                      })}
+                                                />
+                                          </div>
+                                          <div className="lg:hidden">
+                                                <ErrorMessage message={errors.nameProduct?.message} />
+                                          </div>
+                                    </div>
+
+                                    <div className="md:col-span-4 min-w-0 flex flex-col">
+                                          <label htmlFor="price" className="text-sm font-semibold">
+                                                Precio:
+                                          </label>
+
+                                          <div className={`flex items-center w-full h-12 rounded-md border overflow-visible
+                                    ${errors.price || errors.currency
+                                                      ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
+                                                      : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
+                                                }
+                                    `}>
+                                                {/* Currency selector */}
+                                                <CurrencySelectorButton
+                                                      currency={selectedCurrency}
+                                                      onCurrencyChange={(value) => {
+                                                            setValue("currency", value, {
+                                                                  shouldValidate: true,
+                                                                  shouldDirty: true
+                                                            });
+
+                                                            setSubmitted(false);
+                                                      }}
+                                                />
+                                                {/* Price currency */}
+                                                <input
+                                                      type="hidden"
+                                                      {...register("currency", {
+                                                            validate: (value) =>
+                                                                  value !== "--" || "Selecciona una moneda"
+                                                      })}
+                                                />
+
+                                                {/* Price input */}
+                                                <input type="number"
+                                                      id='price'
+                                                      step='0.01'
+                                                      placeholder='0.00'
+                                                      className='input-number placeholder:text-gray-400 no-spinner'
+                                                      {...register("price", {
+                                                            required: "El precio es obligatorio",
+                                                            validate: (value) =>
+                                                                  Number(value) > 0 || "Introduce un precio Válido mayor que 0",
+                                                            onChange: () => setSubmitted(false)
+                                                      })}
+                                                />
+                                          </div>
+                                          <span className="lg:hidden">
+                                                <ErrorMessage message={errors.currency?.message} />
+                                                <ErrorMessage message={errors.price?.message} />
+                                                <ErrorMessage message={formError} />
+                                          </span>
+                                    </div>
+                                    <div className="md:col-span-4 min-w-0 flex gap-4 mt-5 ">
+                                          <AddButton
+                                                isValid={isValid}
+                                                isSubmitting={isSubmitting}
+                                                submitted={submitted}
+                                          />
+
+                                          <ResetButton
+                                                setShowResetModal={setShowResetModal}
+                                          />
+                                    </div>
                               </div>
                         </form >
                         {showResetModal && (
@@ -198,7 +192,9 @@ const ProductForm = () => {
                                           dispatch({
                                                 type: 'reset-app'
                                           });
-                                          setShowResetModal(false)
+                                          setShowResetModal(false);
+                                          reset();
+                                          setFormError("");
                                     }}
                               />
                         )}
