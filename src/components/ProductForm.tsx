@@ -70,13 +70,13 @@ const ProductForm = () => {
                                     <ErrorMessage message={errors.price?.message} />
                                     <ErrorMessage message={formError} />
                               </span>
-                              <div className="border-2 grid grid-cols-1 md:grid-cols-12 gap-x-5 gap-y-3 p-3 items-center">
+                              <div className="border-2 grid grid-cols-1 md:grid-cols-12 gap-3 p-3 items-center">
 
                                     <div className="md:col-span-4 min-w-0 flex flex-col">
                                           <label htmlFor="nameProduct" className="text-sm font-semibold">
                                                 Articulo
                                           </label>
-                                          <div className={`flex items-center w-full h-12 rounded-md border overflow-hidden
+                                          <div className={`flex items-center min-w-0 h-12 rounded-md border overflow-hidden
                                     ${errors.nameProduct
                                                       ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
                                                       : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
@@ -122,7 +122,7 @@ const ProductForm = () => {
                                                 Precio:
                                           </label>
 
-                                          <div className={`flex items-center w-full h-12 rounded-md border overflow-visible
+                                          <div className={`flex items-center min-w-0 h-12 rounded-md border overflow-visible
                                     ${errors.price || errors.currency
                                                       ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
                                                       : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
@@ -169,7 +169,7 @@ const ProductForm = () => {
                                                 <ErrorMessage message={formError} />
                                           </span>
                                     </div>
-                                    <div className="md:col-span-4 min-w-0 flex gap-4 mt-5 ">
+                                    <div className="justify-center md:col-span-4 min-w-0 flex gap-4 mt-5 ">
                                           <AddButton
                                                 isValid={isValid}
                                                 isSubmitting={isSubmitting}

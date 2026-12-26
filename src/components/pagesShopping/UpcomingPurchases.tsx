@@ -9,10 +9,10 @@ const UpcomingPurchases = () => {
                               <div className="bg-blue-300/20 shadow-md rounded-lg p-3">
                                     <TbCalendarWeekFilled size={40} className="text-blue-900" />
                               </div>
-                              <div className="flex-flex-col">
-                                    <h2 className="text-2xl font-bold text-green-600">Próximas Compras</h2>
-                                    <p className=" text-sm text-gray-600 font-semibold">
-                                          Agrega lo que planeas comprar el próximo mes
+                              <div className="flex flex-col">
+                                    <h2 className="text-2xl font-bold text-green-600">Lista de Compras</h2>
+                                    <p className="text-sm text-gray-600 font-semibold">
+                                          Organiza tus compras de forma fácil y rápida
                                     </p>
                               </div>
                         </div>

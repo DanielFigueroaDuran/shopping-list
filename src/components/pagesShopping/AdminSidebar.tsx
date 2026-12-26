@@ -28,9 +28,10 @@ const AdminSidebar = () => {
                                           }
                                     >
                                           <IoIosList size={20} />
-                                          Mis compras
+                                          Próximas compras
                                     </NavLink>
                               </li>
+
                               <li>
                                     <NavLink
                                           to="/proximas-compras"
@@ -42,9 +43,10 @@ const AdminSidebar = () => {
                                           }
                                     >
                                           <BiCategory size={20} />
-                                          Próximas compras
+                                          Mis compras
                                     </NavLink>
                               </li>
+
                               <li>
                                     <NavLink
                                           to="/resumen-compras"
@@ -69,6 +71,8 @@ const AdminSidebar = () => {
                         </span>
                   </div>
             </div>
+
+
       )
 }
 

@@ -8,12 +8,12 @@ const CartProducts = () => {
       return (
             <div className="-mt-5 lg:mt-2 flex rounded-md justify-between items-center w-full 
              text-shadow-lg font-bold">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-10">
                         <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
-                        <div className="flex flex-col">
-                              <h2 className="text-2xl text-green-600">Lista de Compras</h2>
-                              <p className=" text-sm text-gray-600">
-                                    Organiza tus compras de forma fácil y rápida
+                        <div className="flex-flex-col">
+                              <h2 className="text-2xl font-bold text-green-600">Próximas Compras</h2>
+                              <p className=" text-sm text-gray-600 font-semibold">
+                                    Agrega lo que planeas comprar el próximo mes
                               </p>
                         </div>
                   </div>

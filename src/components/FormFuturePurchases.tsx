@@ -26,11 +26,11 @@ const FormFuturePurchases = () => {
                   purchasePrice: "",
             }
       });
-      const [futurePurchases, setFuturePurchases] = useState<Purchase[]>([]);
+      const [, setFuturePurchases] = useState<Purchase[]>([]);
 
       const selectedCurrency = watch("currency");
       const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
-      console.log(futurePurchases);
+      //console.log(futurePurchases);
 
       const onSubmit = (data: Purchase) => {
             setFuturePurchases((prevPurchases) => [

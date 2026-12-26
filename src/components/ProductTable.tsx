@@ -26,7 +26,7 @@ const ProductTable = () => {
             <div className="h-full bg-gray-100 p-3 sm:p-5 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
                         <IoIosList size={26} />
-                        <h2 className="text-xl font-bold text-shadow-lg">Mis Compras</h2>
+                        <h2 className="text-xl font-bold text-shadow-lg">Próximas Compras</h2>
                   </div>
 
                   <div className="w-full overflow-x-auto rounded-lg shadow">
@@ -49,7 +49,7 @@ const ProductTable = () => {
                                                 Cantidad
                                           </th>
                                           <th className="w-32 p-3 text-sm font-semibold tracking-wide text-center">
-                                                Eliminar
+                                                Acciones
                                           </th>
                                           <th className="w-32 p-3 text-sm font-semibold tracking-wide text-center">
                                                 SubTotal
@@ -72,9 +72,9 @@ const ProductTable = () => {
                                           <td colSpan={3} className="p-4 text-center font-semibold text-gray-700">
                                                 Total: {total.toFixed(2)} {state.products.map((product) => product.currency)}
                                           </td>
-                                          <td className="p-4 text-left font-black text-lg">
+                                          {/* <td className="p-4 text-left font-black text-lg">
                                                 {total.toFixed(2)} {state.products.map((product) => product.currency)}
-                                          </td>
+                                          </td> */}
                                     </tr>
 
                                     {/* Row for Desktop (colSpan 4) */}
@@ -83,7 +83,8 @@ const ProductTable = () => {
                                                 Total:
                                           </td>
                                           <td className="p-4 text-right font-black text-lg">
-                                                {total.toFixed(2)} {state.products.map((product) => product.currency)}
+                                                {total.toFixed(2)} {state.products[0].currency}
+
                                           </td>
                                     </tr>
 
