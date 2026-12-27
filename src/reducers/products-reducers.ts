@@ -7,6 +7,12 @@ export type ProductActions =
             payload: Products;
       } |
       {
+            type: "show-modal";
+      } |
+      {
+            type: "close-modal"
+      } |
+      {
             type: "delete-product";
             payload: string;
       } |
@@ -23,6 +29,7 @@ export type ProductActions =
 
 export type ProductState = {
       products: Products[];
+      modal: boolean;
 };
 
 const initialProduct = (): Products[] => {
@@ -35,7 +42,7 @@ const initialProduct = (): Products[] => {
 
 export const initialState: ProductState = {
       products: initialProduct(),
-
+      modal: false
 };
 
 const createProduct = (draftProduct: DraftProduct): Products => {
@@ -54,6 +61,16 @@ export const productsReducer = (
                   return {
                         ...state,
                         products: [...state.products, newProduct],
+                  };
+            case "show-modal":
+                  return {
+                        ...state,
+                        modal: true
+                  };
+            case "close-modal":
+                  return {
+                        ...state,
+                        modal: false
                   };
             case "delete-product":
                   return {

@@ -2,10 +2,12 @@ import { useProducts } from "@/hooks/useProducts"
 import DeleteModal from "./DeleteModal";
 import ProductItems from "./ProductItems";
 import { IoIosList } from "react-icons/io";
+import UpdateModal from "./UpdateModal";
 
 const ProductTable = () => {
       const { state, dispatch, productToDelete, setProductToDelete } = useProducts();
       const total = state.products.reduce((acc, product) => acc + product.price * product.quantity, 0);
+      //const isValidProduct = state.products.length > 0;
 
       const handleCancelDelete = () => {
             setProductToDelete(null);
@@ -63,6 +65,7 @@ const ProductTable = () => {
                                                 key={product.id}
                                                 product={product}
                                                 setProductToDelete={setProductToDelete}
+                                          // setIsUpdateProduct={setIsUpdateProduct}
                                           />
                                     ))}
                               </tbody>
@@ -70,11 +73,8 @@ const ProductTable = () => {
                                     {/* Row for Mobile (colSpan 3) */}
                                     <tr className=" border-t-2 border-gray-300 md:hidden">
                                           <td colSpan={3} className="p-4 text-center font-semibold text-gray-700">
-                                                Total: {total.toFixed(2)} {state.products.map((product) => product.currency)}
+                                                {total.toFixed(2)} {state.products[0].currency}
                                           </td>
-                                          {/* <td className="p-4 text-left font-black text-lg">
-                                                {total.toFixed(2)} {state.products.map((product) => product.currency)}
-                                          </td> */}
                                     </tr>
 
                                     {/* Row for Desktop (colSpan 4) */}
@@ -87,7 +87,6 @@ const ProductTable = () => {
 
                                           </td>
                                     </tr>
-
                               </tfoot>
                         </table>
                         {productToDelete && (
@@ -97,6 +96,10 @@ const ProductTable = () => {
                                     onConfirm={handleConfirmDelete}
                               />
                         )}
+
+                        <main className="max-w-3xl mx-auto py-10">
+                              <UpdateModal />
+                        </main>
                   </div>
             </div>
       )

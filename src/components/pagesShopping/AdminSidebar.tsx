@@ -1,5 +1,7 @@
-import { BiCategory } from "react-icons/bi"
-import { IoIosList } from "react-icons/io"
+//import { BiCategory } from "react-icons/bi"
+import { BsCalendarDate } from "react-icons/bs"
+import { GiHouse } from "react-icons/gi"
+//import { IoIosList } from "react-icons/io"
 import { LuShoppingBasket } from "react-icons/lu"
 import { MdHistory } from "react-icons/md"
 import { NavLink } from "react-router-dom"
@@ -22,12 +24,13 @@ const AdminSidebar = () => {
                                           to="/"
                                           className={({ isActive }) =>
                                                 `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
-                                                      ? "text-green-600 bg-gray-100"
+                                                      ? "text-green-900 bg-gray-100"
                                                       : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
                                                 }`
                                           }
                                     >
-                                          <IoIosList size={20} />
+                                          {/* <IoIosList size={20} /> */}
+                                          <BsCalendarDate />
                                           Próximas compras
                                     </NavLink>
                               </li>
@@ -37,12 +40,13 @@ const AdminSidebar = () => {
                                           to="/proximas-compras"
                                           className={({ isActive }) =>
                                                 `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
-                                                      ? "text-green-600 bg-gray-100"
+                                                      ? "text-green-900 bg-gray-100"
                                                       : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
                                                 }`
                                           }
                                     >
-                                          <BiCategory size={20} />
+                                          {/* <BiCategory size={20} /> */}
+                                          <GiHouse size={20} />
                                           Mis compras
                                     </NavLink>
                               </li>
@@ -52,7 +56,7 @@ const AdminSidebar = () => {
                                           to="/resumen-compras"
                                           className={({ isActive }) =>
                                                 `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
-                                                      ? "text-green-600 bg-gray-100"
+                                                      ? "text-green-900 bg-gray-100"
                                                       : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
                                                 }`
                                           }

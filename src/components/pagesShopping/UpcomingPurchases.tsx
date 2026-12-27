@@ -1,5 +1,5 @@
 import { TbCalendarWeekFilled } from "react-icons/tb";
-import FormFuturePurchases from "../FormFuturePurchases";
+//import FormFuturePurchases from "../FormFuturePurchases";
 
 const UpcomingPurchases = () => {
       return (
@@ -19,7 +19,7 @@ const UpcomingPurchases = () => {
                         <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
                   </div>
 
-                  <FormFuturePurchases />
+                  {/* <FormFuturePurchases /> */}
             </div>
 
       )

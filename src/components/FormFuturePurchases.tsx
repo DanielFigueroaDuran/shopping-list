@@ -5,15 +5,9 @@ import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
 import AddButton from "./AddButton";
 import ErrorMessage from "./ErrorMessage";
-import type { Currency } from "@/types";
+import type { Purchase } from "@/types";
+import { onlyLettersRegex } from "@/utlis/productValidations";
 
-
-type Purchase = {
-      purchaseName: string,
-      purchaseQuantity: number,
-      currency: Currency,
-      purchasePrice: string
-};
 
 const FormFuturePurchases = () => {
       const [submitted, setSubmitted] = useState(false);
@@ -29,7 +23,7 @@ const FormFuturePurchases = () => {
       const [, setFuturePurchases] = useState<Purchase[]>([]);
 
       const selectedCurrency = watch("currency");
-      const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+      // const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
       //console.log(futurePurchases);
 
       const onSubmit = (data: Purchase) => {

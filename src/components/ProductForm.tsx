@@ -70,7 +70,7 @@ const ProductForm = () => {
                                     <ErrorMessage message={errors.price?.message} />
                                     <ErrorMessage message={formError} />
                               </span>
-                              <div className="border-2 grid grid-cols-1 md:grid-cols-12 gap-3 p-3 items-center">
+                              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3 items-center">
 
                                     <div className="md:col-span-4 min-w-0 flex flex-col">
                                           <label htmlFor="nameProduct" className="text-sm font-semibold">

@@ -148,12 +148,20 @@
 }
 
 /* Estilos generales del input numérico */
-.input-number {
+/* .input-number {
   width: 80px;
   padding: 8px 12px;
   background: transparent;
   outline: none;
   color: #374151;
+} */
+.input-number {
+  width: 80px;
+  padding: 8px 4px;
+  background: transparent;
+  outline: none;
+  color: #374151;
+  text-align: center;
 }
 
 /* Color del placeholder */
@@ -165,7 +173,10 @@
 .input-number::-webkit-inner-spin-button,
 .input-number::-webkit-outer-spin-button {
   opacity: 1;
+  margin: 0;
 }
+
+
 
 #nextPurchaseCurrency {
   accent-color: #15803d;

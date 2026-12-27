@@ -38,3 +38,5 @@ export const validateProduct = (data: Product, products: Products[]): Validation
             error: ""
       }
 };
+
+export const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
