@@ -7,7 +7,6 @@ import UpdateModal from "./UpdateModal";
 const ProductTable = () => {
       const { state, dispatch, productToDelete, setProductToDelete } = useProducts();
       const total = state.products.reduce((acc, product) => acc + product.price * product.quantity, 0);
-      //const isValidProduct = state.products.length > 0;
 
       const handleCancelDelete = () => {
             setProductToDelete(null);
@@ -65,7 +64,6 @@ const ProductTable = () => {
                                                 key={product.id}
                                                 product={product}
                                                 setProductToDelete={setProductToDelete}
-                                          // setIsUpdateProduct={setIsUpdateProduct}
                                           />
                                     ))}
                               </tbody>

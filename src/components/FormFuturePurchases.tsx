@@ -5,28 +5,30 @@ import { RiAddCircleFill, RiBox3Line } from "react-icons/ri"
 import CurrencySelectorButton from "./CurrencySelectorButton";
 import AddButton from "./AddButton";
 import ErrorMessage from "./ErrorMessage";
-import type { Purchase } from "@/types";
+
 import { onlyLettersRegex } from "@/utlis/productValidations";
+import type { Products } from "@/types";
+
 
 
 const FormFuturePurchases = () => {
       const [submitted, setSubmitted] = useState(false);
-      const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, watch } = useForm<Purchase>({
+      const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset, setValue, watch } = useForm<Products>({
             mode: "onChange",
             defaultValues: {
-                  purchaseName: "",
-                  purchaseQuantity: 0,
+                  name: "",
+                  quantity: 0,
                   currency: "--",
-                  purchasePrice: "",
+                  price: 0,
             }
       });
-      const [, setFuturePurchases] = useState<Purchase[]>([]);
+      const [, setFuturePurchases] = useState<Products[]>([]);
 
       const selectedCurrency = watch("currency");
       // const onlyLettersRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
       //console.log(futurePurchases);
 
-      const onSubmit = (data: Purchase) => {
+      const onSubmit = (data: Products) => {
             setFuturePurchases((prevPurchases) => [
                   ...prevPurchases,
                   data
@@ -53,7 +55,7 @@ const FormFuturePurchases = () => {
                                     Nombre del Producto
                               </label>
                               <div className={`flex items-center w-full h-12 rounded-md border overflow-hidden
-                                    ${errors.purchaseName
+                                    ${errors.name
                                           ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
                                           : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
                                     }
@@ -70,7 +72,7 @@ const FormFuturePurchases = () => {
                                           placeholder="Ej. Aceite, Pasta, etc."
                                           className="w-full min-w-0 px-3 py-2 bg-transparent outline-none
                                                       text-gray-700 placeholder:text-gray-400"
-                                          {...register("purchaseName", {
+                                          {...register("name", {
                                                 required: "El Producto es Obligatorio",
                                                 validate: {
                                                       notEmpty: (value) =>
@@ -89,14 +91,14 @@ const FormFuturePurchases = () => {
                                           })}
                                     />
                               </div>
-                              <ErrorMessage message={errors.purchaseName?.message} />
+                              <ErrorMessage message={errors.name?.message} />
                         </div>
                         <div className="md:col-span-2 min-w-0 flex flex-col">
                               <label className="block text-sm font-semibold text-gray-700 mb-2">
                                     Cantidad
                               </label>
                               <div className={`flex items-center h-12 rounded-md border overflow-hidden
-                                    ${errors.purchaseQuantity
+                                    ${errors.quantity
                                           ? "border-green-200 focus-within:ring-2 focus-within:ring-red-700"
                                           : "border-green-200 focus-within:ring-2 focus-within:ring-green-700"
                                     }
@@ -110,7 +112,7 @@ const FormFuturePurchases = () => {
                                           id="purchaseQuantity"
                                           placeholder="1"
                                           className=" w-full p-3 y-2 outline-none bg-transparent text-center input-number "
-                                          {...register("purchaseQuantity", {
+                                          {...register("quantity", {
                                                 required: "Cantidad Obligatoria",
                                                 valueAsNumber: true,
                                                 validate: (value) =>
@@ -120,7 +122,7 @@ const FormFuturePurchases = () => {
                                           })}
                                     />
                               </div>
-                              <ErrorMessage message={errors.purchaseQuantity?.message} />
+                              <ErrorMessage message={errors.quantity?.message} />
                         </div>
                         <div className="md:col-span-4 min-w-0 flex flex-col">
                               <label
@@ -131,7 +133,7 @@ const FormFuturePurchases = () => {
                               </label>
 
                               <div className={`flex items-center h-12 w-full rounded-md overflow-visible border
-                                     ${errors.purchasePrice
+                                     ${errors.price
                                           ? "border-red-400 focus-within:ring-2 focus-within:ring-red-200"
                                           : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
                                     }`}>
@@ -157,7 +159,7 @@ const FormFuturePurchases = () => {
                                           step="0.01"
                                           placeholder="0.00"
                                           className="input-number placeholder:text-gray-400 no-spinner"
-                                          {...register("purchasePrice", {
+                                          {...register("price", {
                                                 required: "El precio es obligatorio",
                                                 validate: (value) =>
                                                       Number(value) > 0 ||
@@ -166,13 +168,14 @@ const FormFuturePurchases = () => {
                                           })}
                                     />
                               </div>
-                              <ErrorMessage message={errors.purchasePrice?.message} />
+                              <ErrorMessage message={errors.price?.message} />
                         </div>
                         <div className="mt-8">
                               <AddButton
                                     isValid={isValid}
                                     isSubmitting={isSubmitting}
                                     submitted={submitted}
+                                    text="Agregar"
                               />
                         </div>
                   </form >

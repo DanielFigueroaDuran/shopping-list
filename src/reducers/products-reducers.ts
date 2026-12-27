@@ -13,6 +13,19 @@ export type ProductActions =
             type: "close-modal"
       } |
       {
+            type: "select-product-to-edit";
+            payload: {
+                  id: Products["id"];
+            }
+      } |
+      {
+            type: "update-product";
+            payload: {
+                  id: string;
+                  product: DraftProduct;
+            }
+      } |
+      {
             type: "delete-product";
             payload: string;
       } |
@@ -30,6 +43,7 @@ export type ProductActions =
 export type ProductState = {
       products: Products[];
       modal: boolean;
+      editingId: string | null;
 };
 
 const initialProduct = (): Products[] => {
@@ -42,7 +56,8 @@ const initialProduct = (): Products[] => {
 
 export const initialState: ProductState = {
       products: initialProduct(),
-      modal: false
+      modal: false,
+      editingId: null,
 };
 
 const createProduct = (draftProduct: DraftProduct): Products => {
@@ -70,8 +85,29 @@ export const productsReducer = (
             case "close-modal":
                   return {
                         ...state,
-                        modal: false
+                        modal: false,
+                        editing: null
                   };
+            case "select-product-to-edit":
+                  return {
+                        ...state,
+                        editingId: action.payload.id,
+                        modal: true
+                  };
+            case "update-product":
+                  return {
+                        ...state,
+                        products: state.products.map((product) =>
+                              product.id === action.payload.id
+                                    ? {
+                                          ...product,
+                                          ...action.payload.product
+                                    }
+                                    : product
+                        ),
+                        modal: false,
+                        editingId: null
+                  }
             case "delete-product":
                   return {
                         ...state,

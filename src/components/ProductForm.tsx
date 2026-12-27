@@ -8,7 +8,7 @@ import ErrorMessage from './ErrorMessage';
 import CurrencySelectorButton from './CurrencySelectorButton';
 import AddButton from './AddButton';
 import ResetButton from './ResetButton';
-import type { Product } from "@/types";
+import type { Products } from "@/types";
 import { validateProduct } from "@/utlis/productValidations";
 
 const ProductForm = () => {
@@ -18,11 +18,11 @@ const ProductForm = () => {
       const [formError, setFormError] = useState("");
       const { register, handleSubmit,
             formState: { errors, isValid, isSubmitting },
-            reset, setValue, watch } = useForm<Product>({
+            reset, setValue, watch } = useForm<Products>({
                   mode: "onChange",
                   defaultValues: {
-                        nameProduct: "",
-                        price: "",
+                        name: "",
+                        price: 0,
                         currency: "--"
                   }
             });
@@ -32,7 +32,7 @@ const ProductForm = () => {
 
 
 
-      const onSubmit = (data: Product) => {
+      const onSubmit = (data: Products) => {
             const validation = validateProduct(data, state.products);
 
             if (!validation.isValid) {
@@ -44,7 +44,7 @@ const ProductForm = () => {
                   type: "add-product",
                   payload: {
                         id: uuidv4(),
-                        name: data.nameProduct.trim(),
+                        name: data.name.trim(),
                         price: +(data.price),
                         currency: data.currency,
                         quantity: 1,
@@ -65,7 +65,7 @@ const ProductForm = () => {
                               onSubmit={handleSubmit(onSubmit)}
                         >
                               <span className="hidden md:flex gap-30 ">
-                                    <ErrorMessage message={errors.nameProduct?.message} />
+                                    <ErrorMessage message={errors.name?.message} />
                                     <ErrorMessage message={errors.currency?.message} />
                                     <ErrorMessage message={errors.price?.message} />
                                     <ErrorMessage message={formError} />
@@ -77,7 +77,7 @@ const ProductForm = () => {
                                                 Articulo
                                           </label>
                                           <div className={`flex items-center min-w-0 h-12 rounded-md border overflow-hidden
-                                    ${errors.nameProduct
+                                    ${errors.name
                                                       ? "border-red-400 focus-within:ring-2 focus-within:ring-red-700"
                                                       : "border-green-300 focus-within:ring-2 focus-within:ring-green-700"
                                                 }
@@ -94,7 +94,7 @@ const ProductForm = () => {
                                                       placeholder="Agregar articulos"
                                                       className="w-full min-w-0 px-3 py-2 bg-transparent outline-none
                                                       text-gray-700 placeholder:text-gray-400"
-                                                      {...register("nameProduct", {
+                                                      {...register("name", {
                                                             required: "El artículo es obligatorio",
                                                             validate: {
                                                                   notEmpty: (value) =>
@@ -113,7 +113,7 @@ const ProductForm = () => {
                                                 />
                                           </div>
                                           <div className="lg:hidden">
-                                                <ErrorMessage message={errors.nameProduct?.message} />
+                                                <ErrorMessage message={errors.name?.message} />
                                           </div>
                                     </div>
 
@@ -136,7 +136,6 @@ const ProductForm = () => {
                                                                   shouldValidate: true,
                                                                   shouldDirty: true
                                                             });
-
                                                             setSubmitted(false);
                                                       }}
                                                 />
@@ -174,6 +173,7 @@ const ProductForm = () => {
                                                 isValid={isValid}
                                                 isSubmitting={isSubmitting}
                                                 submitted={submitted}
+                                                text="Agregar"
                                           />
 
                                           <ResetButton

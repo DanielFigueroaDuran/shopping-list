@@ -53,7 +53,7 @@ const ProductItems = ({ product, setProductToDelete }: ProductItemsProps) => {
                         <span className="p-1 border border-blue-200 rounded-md bg-blue-200/50 hover:text-blue-600 transition-colors hover:border-blue-600">
                               <CiEdit
                                     className="w-5 h-5 text-blue-600 hover:text-blue-900 transition-colors"
-                                    onClick={() => dispatch({ type: 'show-modal' })}
+                                    onClick={() => dispatch({ type: 'select-product-to-edit', payload: { id: product.id } })}
                               />
                         </span>
                         <span className="p-1 border border-red-200 rounded-md bg-red-100 hover:text-red-600 transition-colors hover:border-red-600">

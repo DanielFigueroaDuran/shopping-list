@@ -11,14 +11,14 @@ export type Products = {
 // export type Product = {
 //       nameProduct: string,
 //       currency: Currency,
-//       price: string
+//       price: number
 // }
 
-export type Purchase = {
-      purchaseName: string,
-      purchaseQuantity: number,
-      currency: Currency,
-      purchasePrice: string
-};
+// export type Purchase = {
+//       purchaseName: string,
+//       purchaseQuantity: number,
+//       currency: Currency,
+//       purchasePrice: string
+// };
 
 export type DraftProduct = Omit<Products, 'id'>;
