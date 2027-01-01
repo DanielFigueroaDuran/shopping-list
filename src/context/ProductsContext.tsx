@@ -11,6 +11,7 @@ type ProductsContextProps = {
       totalQuantity: number,
       productToDelete: Products | null,
       setProductToDelete: React.Dispatch<React.SetStateAction<Products | null>>,
+      isValidProduct: boolean
 };
 
 type ProductsProviderProps = {
@@ -25,6 +26,7 @@ export const ProductsProvider = ({ children }: ProductsProviderProps) => {
       const [productToDelete, setProductToDelete] = useState<Products | null>(null);
       const [currency, setCurrency] = useState<Currency>("--");
       const totalQuantity = state.products.reduce((total, product) => total + product.quantity, 0);
+      const isValidProduct = state.products.length > 0;
 
       useEffect(() => {
             localStorage.setItem("product", JSON.stringify(state.products));
@@ -38,7 +40,8 @@ export const ProductsProvider = ({ children }: ProductsProviderProps) => {
                   dispatch,
                   totalQuantity,
                   productToDelete,
-                  setProductToDelete
+                  setProductToDelete,
+                  isValidProduct
             }}>
                   {children}
             </ProductsContext.Provider>

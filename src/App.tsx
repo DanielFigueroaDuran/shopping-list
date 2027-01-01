@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AdmindLayout from "./components/pagesShopping/AdmindLayout"
-import UpcomingPurchases from './components/pagesShopping/UpcomingPurchases';
 import AdminHeader from "./components/pagesShopping/AdminHeader";
 import PurchaseSummary from "./components/pagesShopping/PurchaseSummary";
+import Purchases from "./components/pagesShopping/Purchases";
 
 function App() {
 
@@ -15,8 +15,8 @@ function App() {
           <Route index element={<AdminHeader />} />
           {/* Next purchases page */}
           <Route
-            path="proximas-compras"
-            element={<UpcomingPurchases />}
+            path="Purchases"
+            element={<Purchases />}
           />
           <Route
             path="resumen-compras"

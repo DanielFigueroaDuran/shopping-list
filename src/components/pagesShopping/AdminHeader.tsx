@@ -4,18 +4,21 @@ import ProductTable from "../ProductTable";
 import CartProducts from "../CartProducts";
 
 const AdminHeader = () => {
-      const { state } = useProducts();
-
-      const isValidProduct = state.products.length > 0;
+      const { isValidProduct } = useProducts();
 
       return (
-            <main className="flex flex-col w-full min-h-full p-2 bg-green-200/50">
+            <main className="flex flex-col w-full min-h-screen p-2 bg-green-200/50">
 
                   <CartProducts />
                   <ProductForm />
 
-                  <div className="shadow-2xl rounded-sm mt-5">
-                        {isValidProduct ? <ProductTable /> : ' No hay Articulos a la lista de Compras'}
+                  <div className={isValidProduct
+                        ? "shadow-2xl rounded-sm mt-5"
+                        : " text-center mt-5"
+                  }>
+                        {isValidProduct
+                              ? <ProductTable />
+                              : "No hay productos agregados"}
                   </div>
             </main>
       )

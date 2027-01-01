@@ -1,9 +1,13 @@
 import { TbCalendarWeekFilled } from "react-icons/tb";
+import ProductTable from "../ProductTable";
+import { useProducts } from "@/hooks/useProducts";
 //import FormFuturePurchases from "../FormFuturePurchases";
 
-const UpcomingPurchases = () => {
+const Purchases = () => {
+      const { isValidProduct } = useProducts();
+
       return (
-            <div className="w-full h-screen p-2 bg-green-200/50">
+            <div className="w-full h-screen p-2 bg-green-200/50 border-2">
                   <div className=" px-6 py-2 rounded-md flex items-center justify-between">
                         <div className="flex items-center gap-10">
                               <div className="bg-blue-300/20 shadow-md rounded-lg p-3">
@@ -19,10 +23,17 @@ const UpcomingPurchases = () => {
                         <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
                   </div>
 
-                  {/* <FormFuturePurchases /> */}
+                  <div className={isValidProduct
+                        ? "shadow-2xl rounded-sm mt-5"
+                        : " text-center mt-5"
+                  }>
+                        {isValidProduct
+                              ? <ProductTable />
+                              : "No hay productos agregados"}
+                  </div>
             </div>
 
       )
 }
 
-export default UpcomingPurchases
+export default Purchases

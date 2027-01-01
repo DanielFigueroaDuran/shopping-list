@@ -26,33 +26,33 @@ const ProductTable = () => {
       return (
             <div className="h-full bg-gray-100 p-3 sm:p-5 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
-                        <IoIosList size={26} />
+                        <IoIosList size={28} className="text-blue-900" />
                         <h2 className="text-xl font-bold text-shadow-lg">Próximas Compras</h2>
                   </div>
 
                   <div className="w-full overflow-x-auto rounded-lg shadow">
                         <table className="w-full mon-w-[600px]">
-                              <thead className="bg-gray-50 border-b-2 border-gray-200">
-                                    <tr>
-                                          <th className="w-20 p-3 text-sm font-semibold tracking-wide text-left">
+                              <thead className="bg-white border-b-2 border-gray-200">
+                                    <tr className="text-xs md:text-sm font-semibold bg-blue-900 text-white">
+                                          <th className="w-20 p-3 text-xs md:text-sm font-semibold tracking-wide text-left">
                                                 Imagen
                                           </th>
 
-                                          <th className="p-3 text-sm font-semibold tracking-wide text-left">
+                                          <th className="p-3 text-xs md:text-sm font-semibold tracking-wide text-left">
                                                 Articulo
                                           </th>
 
-                                          <th className="w-24 p-3 text-sm font-semibold tracking-wide text-center">
+                                          <th className="w-24 p-3 text-xs md:text-sm font-semibold tracking-wide text-center">
                                                 Precio
                                           </th>
 
-                                          <th className="w-24 p-3  text-sm font-semibold tracking-wide text-center">
+                                          <th className="w-24 p-3 text-xs md:text-sm font-semibold tracking-wide text-center">
                                                 Cantidad
                                           </th>
-                                          <th className="w-32 p-3 text-sm font-semibold tracking-wide text-center">
+                                          <th className="w-32 p-3 text-xs md:text-sm font-semibold tracking-wide text-center">
                                                 Acciones
                                           </th>
-                                          <th className="w-32 p-3 text-sm font-semibold tracking-wide text-center">
+                                          <th className="w-32 p-3 text-xs md:text-sm font-semibold tracking-wide text-center">
                                                 SubTotal
                                           </th>
                                     </tr>
@@ -68,25 +68,29 @@ const ProductTable = () => {
                                     ))}
                               </tbody>
                               <tfoot className="border-2 border-gray-200">
-                                    {/* Row for Mobile (colSpan 3) */}
-                                    <tr className=" border-t-2 border-gray-300 md:hidden">
-                                          <td colSpan={3} className="p-4 text-center font-semibold text-gray-700">
-                                                {total.toFixed(2)} {state.products[0].currency}
-                                          </td>
-                                    </tr>
-
-                                    {/* Row for Desktop (colSpan 4) */}
-                                    <tr className="border-t-2 border-gray-300 hidden md:table-row">
-                                          <td colSpan={4} className="p-4 text-right font-semibold text-gray-700">
+                                    {/* Row for Desktop (colSpan 5) */}
+                                    <tr className="border-t-2 border-gray-300 hidden md:table-row bg-blue-900 text-white">
+                                          <td colSpan={5} className="p-2 text-right font-black ">
                                                 Total:
                                           </td>
-                                          <td className="p-4 text-right font-black text-lg">
+                                          <td className="p-2 px-4 text-right font-bold text-lg">
                                                 {total.toFixed(2)} {state.products[0].currency}
-
                                           </td>
                                     </tr>
                               </tfoot>
                         </table>
+                        {/* Fixed total on mobile only */}
+                        <div className="fixed bottom-0 left-0 right-0 z-40 bg-blue-900 text-white p-4 shadow-2xl md:hidden">
+                              <div className="flex items-center justify-between max-w-3xl mx-auto">
+                                    <span className="font-bold text-base">
+                                          Total de compras
+                                    </span>
+
+                                    <span className="font-extrabold text-xl">
+                                          {total.toFixed(2)} {state.products[0].currency}
+                                    </span>
+                              </div>
+                        </div>
                         {productToDelete && (
                               <DeleteModal
                                     productName={productToDelete.name}
@@ -95,10 +99,10 @@ const ProductTable = () => {
                               />
                         )}
 
-                        <main className="max-w-3xl mx-auto py-10">
-                              <UpdateModal />
-                        </main>
                   </div>
+                  <main className="max-w-3xl mx-auto py-10">
+                        <UpdateModal />
+                  </main>
             </div>
       )
 }

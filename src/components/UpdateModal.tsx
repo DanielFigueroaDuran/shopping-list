@@ -16,7 +16,7 @@ type UpdateModal = {
 
 const UpdateModal = () => {
       const [submitted, setSubmitted] = useState<boolean>(false);
-      const [formError, setFormError] = useState("");
+      const [, setFormError] = useState("");
       const { state, dispatch } = useProducts();
       const { register, handleSubmit, formState: { errors, isValid, isSubmitting }, reset, getValues, setValue, watch } = useForm<DraftProduct>({
             mode: "onChange",
@@ -49,7 +49,7 @@ const UpdateModal = () => {
       );
 
       const onSubmit = (data: DraftProduct) => {
-            console.log(data);
+
             if (!productToEdit) return;
             const validation = validateProduct(data, state.products, productToEdit.id);
 
@@ -73,7 +73,7 @@ const UpdateModal = () => {
 
       return (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-                  <div className="w-full lg:w-3/4 mt-4 bg-white shadow-2xl p-4 rounded-sm">
+                  <div className="w-full lg:w-3/4  bg-white shadow-2xl p-4 rounded-sm">
                         <h2 className="text-shadow-lg font-bold text-center text-2xl">Actualizar artículos</h2>
                         <form
                               onSubmit={handleSubmit(onSubmit)}

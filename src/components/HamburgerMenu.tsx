@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { BiCategory } from "react-icons/bi"
-import { GiHamburgerMenu } from "react-icons/gi"
-import { IoIosList, IoMdClose } from "react-icons/io"
+import { BsCalendarDate } from "react-icons/bs"
+import { GiHamburgerMenu, GiHouse } from "react-icons/gi"
+import { IoMdClose } from "react-icons/io"
 import { MdHistory } from "react-icons/md"
 import { NavLink } from "react-router-dom"
 
@@ -41,18 +41,18 @@ const HamburgerMenu = () => {
                                           className="inline-flex items-center gap-3 px-2 text-gray-300 hover:text-green-600 hover:bg-gray-100 hover:rounded-md"
                                           onClick={() => setIsOpen(false)}
                                     >
-                                          <IoIosList size={20} />
-                                          Mis Compras
+                                          <BsCalendarDate />
+                                          Próximas compras
                                     </NavLink>
                               </li>
                               <li>
                                     <NavLink
-                                          to="/proximas-compras"
+                                          to="/purchases"
                                           className="inline-flex items-center gap-3 px-2 text-gray-300 hover:text-green-600 hover:bg-gray-100 hover:rounded-md"
                                           onClick={() => setIsOpen(false)}
                                     >
-                                          <BiCategory size={20} />
-                                          Próximas compras
+                                          <GiHouse size={20} />
+                                          Mis compras
                                     </NavLink>
 
                               </li>

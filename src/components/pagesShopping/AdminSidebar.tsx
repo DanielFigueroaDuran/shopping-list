@@ -37,7 +37,7 @@ const AdminSidebar = () => {
 
                               <li>
                                     <NavLink
-                                          to="/proximas-compras"
+                                          to="/purchases"
                                           className={({ isActive }) =>
                                                 `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
                                                       ? "text-green-900 bg-gray-100"
@@ -53,7 +53,7 @@ const AdminSidebar = () => {
 
                               <li>
                                     <NavLink
-                                          to="/resumen-compras"
+                                          to="/"
                                           className={({ isActive }) =>
                                                 `flex items-center gap-3 rounded-lg p-3 transition-colors ${isActive
                                                       ? "text-green-900 bg-gray-100"
