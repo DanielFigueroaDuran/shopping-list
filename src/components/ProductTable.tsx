@@ -27,11 +27,11 @@ const ProductTable = () => {
             <div className="h-full bg-gray-100 p-3 sm:p-5 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
                         <IoIosList size={28} className="text-blue-900" />
-                        <h2 className="text-xl font-bold text-shadow-lg">Próximas Compras</h2>
+                        <h2 className="text-xl font-bold text-shadow-lg">Mi lista de próximas compras</h2>
                   </div>
 
                   <div className="w-full overflow-x-auto rounded-lg shadow">
-                        <table className="w-full mon-w-[600px]">
+                        <table className="w-full min-w-150">
                               <thead className="bg-white border-b-2 border-gray-200">
                                     <tr className="text-xs md:text-sm font-semibold bg-blue-900 text-white">
                                           <th className="w-20 p-3 text-xs md:text-sm font-semibold tracking-wide text-left">

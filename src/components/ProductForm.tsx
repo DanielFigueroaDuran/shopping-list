@@ -160,6 +160,11 @@ const ProductForm = () => {
                                                                   Number(value) > 0 || "Introduce un precio Válido mayor que 0",
                                                             onChange: () => setSubmitted(false)
                                                       })}
+                                                      onFocus={(event) => {
+                                                            if (+(event.target.value) === 0) {
+                                                                  event.target.value = "";
+                                                            };
+                                                      }}
                                                 />
                                           </div>
                                           <span className="lg:hidden">

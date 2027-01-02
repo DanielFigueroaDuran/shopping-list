@@ -1,38 +1,40 @@
-import { TbCalendarWeekFilled } from "react-icons/tb";
-import ProductTable from "../ProductTable";
 import { useProducts } from "@/hooks/useProducts";
-//import FormFuturePurchases from "../FormFuturePurchases";
+import HamburgerMenu from "../HamburgerMenu";
+import ShoppingList from "../ShoppingList";
 
 const Purchases = () => {
       const { isValidProduct } = useProducts();
 
       return (
-            <div className="w-full h-screen p-2 bg-green-200/50 border-2">
-                  <div className=" px-6 py-2 rounded-md flex items-center justify-between">
-                        <div className="flex items-center gap-10">
+            <>
+                  <div className="lg:mt-2 flex rounded-md justify-between items-center w-full 
+             text-shadow-lg font-bold">
+                        <div className="flex items-center gap-5 p-4">
                               <div className="bg-blue-300/20 shadow-md rounded-lg p-3">
-                                    <TbCalendarWeekFilled size={40} className="text-blue-900" />
+                                    <img src="/cartMorado.png" alt="Logo" className="w-25 h-20 object-cover bg-green-50/50" />
                               </div>
-                              <div className="flex flex-col">
+                              <div className="flex-flex-col">
                                     <h2 className="text-2xl font-bold text-green-600">Lista de Compras</h2>
-                                    <p className="text-sm text-gray-600 font-semibold">
+                                    <p className=" text-sm text-gray-600 text-center font-semibold">
                                           Organiza tus compras de forma fácil y rápida
                                     </p>
                               </div>
                         </div>
-                        <img src="/cartMorado.png" alt="Logo" className="w-50 h-30  bg-green-50/50" />
+                        <div className="flex mr-2 gap-5 p-2 justify-center items-center">
+                              <div className="lg:hidden">
+                                    <HamburgerMenu />
+                              </div>
+                        </div>
                   </div>
-
                   <div className={isValidProduct
-                        ? "shadow-2xl rounded-sm mt-5"
-                        : " text-center mt-5"
+                        ? "shadow-2xl rounded-sm mt-5 p-2"
+                        : " text-center mt-5 p-4"
                   }>
                         {isValidProduct
-                              ? <ProductTable />
+                              ? <ShoppingList />
                               : "No hay productos agregados"}
                   </div>
-            </div>
-
+            </>
       )
 }
 
